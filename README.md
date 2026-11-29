@@ -1,5 +1,11 @@
 # CalcWise – Financial Calculators
 
+[![Latest release](https://img.shields.io/github/v/release/wpgenius/calcwise)](https://github.com/wpgenius/calcwise/releases/latest)
+[![CI](https://github.com/wpgenius/calcwise/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/calcwise/actions/workflows/ci.yml)
+[![Release](https://github.com/wpgenius/calcwise/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/calcwise/actions/workflows/release.yml)
+[![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+[![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/calcwise/main/.wordpress-org/blueprints/blueprint.json)
+
 SIP, lump sum, SWP, goal and EMI calculators with live results and charts. A visitor
 fills in a short form, and the result appears as an animated chart.
 
@@ -15,7 +21,6 @@ the calculators as a block and a shortcode. Formulas come from
 ## Try it in your browser
 
 [Open CalcWise in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/calcwise/main/.wordpress-org/blueprints/blueprint.json)
-(works from the first release on).
 
 ## Requirements
 
@@ -70,7 +75,7 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
 - **Every PR closes an issue** (you can switch this off: `bin/setup-github.sh --linked-issue off`). The *Linked issue* check fails a PR whose
   description has no `Closes #N`. One request with several changes = one issue per
   change, delivered in one PR.
-- **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax, unit tests, integration tests in WordPress (lowest supported and latest), PHPCS, PHPStan, JS/CSS lint, block build and WordPress Plugin Check.
+- **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax, unit tests, integration tests in WordPress (lowest supported and latest), PHPCS, PHPStan, JS/CSS lint and JS tests, block build, WordPress Plugin Check and the strict pre-submission checks (`bin/presubmit/run.sh --strict`).
   Plugin Check fails when `Tested up to` in `readme.txt` is behind the latest WordPress,
   so bump it after testing each new WordPress version.
 - **Releases are automatic.** On each merge to `main`, the
@@ -79,12 +84,32 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
      (everything [`.distignore`](.distignore) doesn't exclude) with the last
      release. Docs, CI and config changes don't release;
   2. bumps the version: patch by default, or minor/major when the PR has the
-     `release:minor` / `release:major` label;
-  3. writes the changelog (one line per closed issue) and the new version into
-     `readme.txt` and the plugin header, and commits that to `main`;
+     `release:minor` / `release:major` label (`release:skip` holds a change
+     back until the next release);
+  3. writes the changelog and the new version into `readme.txt` and the plugin
+     header, and commits that to `main` (see the format below);
   4. tags the commit and publishes a GitHub release with the plugin zip
      (`releases/latest/download/<slug>.zip`).
-- **Deploys are off by default.** See below.
+- **Deploys are off by default.** See below. When they are on, merging several
+  PRs in a row deploys only the newest release.
+
+**The changelog.** Each release adds an entry like this to `readme.txt`:
+
+```
+= 1.2.0 - 2026-12-01 =
+
+* Enhancement: Elementor widget for every calculator
+* Fix: The EMI chart keeps its colours in dark themes
+* Maintenance: Tested up to WordPress 7.1
+```
+
+- One line per issue the release's PRs closed, using the **issue title**. Titles
+  are what users read: write them for users, and never name trademarks such as
+  "Gutenberg" (say "block editor").
+- Give each issue **one type label**; the line gets its prefix: `security` →
+  Security, `enhancement` → Enhancement, `bug` or `fix` → Fix, `maintenance` →
+  Maintenance. Lines are grouped in that order. Don't put the prefix in the title.
+- Dev-only issues (CI, tooling, tests, docs) get `changelog:skip` and stay out.
 
 ## Deploys
 
