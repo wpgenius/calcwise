@@ -103,46 +103,45 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 
 == Changelog ==
 
-= 1.1.3 =
+= 1.1.3 - 2026-11-26 =
 
-* Every PHP file the plugin ships blocks direct access (#79)
-* Removed unused template and email code (#80)
-* Bundled financial-calculators library ships with its licence file (#81)
+* Security: Every PHP file the plugin ships blocks direct access
+* Maintenance: Removed unused template and email code
+* Maintenance: Bundled financial-calculators library ships with its licence file
 
-= 1.1.2 =
+= 1.1.2 - 2026-11-26 =
 
-* financial-calculators library updated to 1.2.0 (#77)
+* Maintenance: financial-calculators library updated to 1.2.0
 
-= 1.1.1 =
+= 1.1.1 - 2026-11-26 =
 
-* One calculator that fails to start no longer stops the others (#72)
-* Block editor: old charts are destroyed when the preview refreshes (#73)
-* Unique IDs when calculators come from separate requests (#74)
-* Errors while showing results show a message instead of breaking the calculator (#75)
+* Fix: One calculator that fails to start no longer stops the others
+* Fix: Block editor: old charts are destroyed when the preview refreshes
+* Fix: Unique IDs when calculators come from separate requests
+* Fix: Errors while showing results show a message instead of breaking the calculator
 
-= 1.1.0 =
+= 1.1.0 - 2026-11-26 =
 
-* Formulas, number formatting and amounts in words from the financial-calculators library (#4)
-* Charts and calculations bundled and served from your site, without jQuery (#6)
-* Several calculators can share one page (#7)
-* SIP calculator (#8)
-* Lump-sum calculator (#9)
-* SWP (systematic withdrawal) calculator (#10)
-* Goal calculator: the monthly investment a goal needs, after inflation (#11)
-* EMI calculator with a yearly repayment schedule (#12)
-* Shortcode: [calcwise type="…"] with per-field values and limits (#14)
-* CalcWise Calculator block, with a variation for each calculator (#15)
-* Settings: currency, digit grouping, colours, disclaimer and limits (#16)
-* Accessibility: keyboard, screen readers and WCAG AA colours (#17)
-* Translations, including amounts in words (#18)
-* Optional data removal on uninstall, multisite-aware (#20)
-* Readme, screenshots and Playground demo (#21)
-* Plugin Check clean and guideline review (#22)
-* financial-calculators library updated to 1.1.1 (#57)
-* Calculator output escaped where it is printed (#65)
-* Plugin description matches what the plugin does (#66)
+* Security: Calculator output escaped where it is printed
+* Enhancement: SIP calculator
+* Enhancement: Lump-sum calculator
+* Enhancement: SWP (systematic withdrawal) calculator
+* Enhancement: Goal calculator: the monthly investment a goal needs, after inflation
+* Enhancement: EMI calculator with a yearly repayment schedule
+* Enhancement: Shortcode: [calcwise type="…"] with per-field values and limits
+* Enhancement: CalcWise Calculator block, with a variation for each calculator
+* Enhancement: Several calculators can share one page
+* Enhancement: Settings: currency, digit grouping, colours, disclaimer and limits
+* Enhancement: Accessibility: keyboard, screen readers and WCAG AA colours
+* Enhancement: Translations, including amounts in words
+* Enhancement: Optional data removal on uninstall, multisite-aware
+* Enhancement: Formulas, number formatting and amounts in words from the financial-calculators library
+* Enhancement: Charts and calculations bundled and served from your site, without jQuery
+* Fix: Plugin description matches what the plugin does
+* Maintenance: financial-calculators library updated to 1.1.1
+* Maintenance: Readme, screenshots and Playground demo
+* Maintenance: Plugin Check clean and guideline review
 
-= 1.0.0 =
+= 1.0.0 - 2026-11-25 =
 
 * Initial release.
-
