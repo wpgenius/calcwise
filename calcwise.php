@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       CalcWise – Financial Calculators
+ * Plugin Name:       WPGenius Financial Calculators
  * Plugin URI:        https://github.com/wpgenius/calcwise
  * Description:       SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block or a shortcode.
  * Version:           1.1.5
@@ -10,7 +10,7 @@
  * Author URI:        https://wpgenius.in
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       calcwise
+ * Text Domain:       wpgenius-financial-calculators
  * Domain Path:       /languages
  *
  * @package WPGenius\CalcWise

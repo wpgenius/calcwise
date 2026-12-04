@@ -1,0 +1,6 @@
+# Plugin Check warnings that are known and accepted (grep -E patterns, one per
+# line). run.sh --strict fails on any warning not matched here.
+
+# "wp" in the name and slug: Plugin Check warns on any "wp" substring. Here it is
+# part of WPGenius, the owner's company name, which the review team accepts.
+^WARNING [^ ]+ trademarked_term .*contains the restricted term "wp"

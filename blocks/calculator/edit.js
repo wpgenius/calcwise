@@ -56,7 +56,13 @@ export default function Edit( { attributes, setAttributes } ) {
 	const all = calculators();
 	const definition = all[ type ];
 	const options = [
-		{ label: __( 'Choose a calculator', 'calcwise' ), value: '' },
+		{
+			label: __(
+				'Choose a calculator',
+				'wpgenius-financial-calculators'
+			),
+			value: '',
+		},
 		...Object.entries( all ).map( ( [ value, calc ] ) => ( {
 			label: calc.title,
 			value,
@@ -71,7 +77,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const picker = (
 		<SelectControl
-			label={ __( 'Calculator', 'calcwise' ) }
+			label={ __( 'Calculator', 'wpgenius-financial-calculators' ) }
 			value={ type }
 			options={ options }
 			onChange={ chooseType }
@@ -100,7 +106,12 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Calculator', 'calcwise' ) }>
+				<PanelBody
+					title={ __(
+						'Calculator',
+						'wpgenius-financial-calculators'
+					) }
+				>
 					{ picker }
 					{ definition?.description && (
 						<p className="description">
@@ -119,31 +130,43 @@ export default function Edit( { attributes, setAttributes } ) {
 								<p className="description">
 									{ __(
 										'Leave a box empty to use the calculator’s own value.',
-										'calcwise'
+										'wpgenius-financial-calculators'
 									) }
 								</p>
 								{ numberInput(
 									key,
 									'default',
-									__( 'Starting value', 'calcwise' ),
+									__(
+										'Starting value',
+										'wpgenius-financial-calculators'
+									),
 									field
 								) }
 								{ numberInput(
 									key,
 									'min',
-									__( 'Lowest value', 'calcwise' ),
+									__(
+										'Lowest value',
+										'wpgenius-financial-calculators'
+									),
 									field
 								) }
 								{ numberInput(
 									key,
 									'max',
-									__( 'Highest value', 'calcwise' ),
+									__(
+										'Highest value',
+										'wpgenius-financial-calculators'
+									),
 									field
 								) }
 								{ numberInput(
 									key,
 									'step',
-									__( 'Step', 'calcwise' ),
+									__(
+										'Step',
+										'wpgenius-financial-calculators'
+									),
 									field
 								) }
 							</PanelBody>
@@ -162,20 +185,23 @@ export default function Edit( { attributes, setAttributes } ) {
 				) : (
 					<Placeholder
 						icon="calculator"
-						label={ __( 'CalcWise Calculator', 'calcwise' ) }
+						label={ __(
+							'CalcWise Calculator',
+							'wpgenius-financial-calculators'
+						) }
 						instructions={
 							type
 								? sprintf(
 										/* translators: %s: calculator type. */
 										__(
 											'The "%s" calculator is not available. Choose another one.',
-											'calcwise'
+											'wpgenius-financial-calculators'
 										),
 										type
 									)
 								: __(
 										'Choose which calculator to show.',
-										'calcwise'
+										'wpgenius-financial-calculators'
 									)
 						}
 					>

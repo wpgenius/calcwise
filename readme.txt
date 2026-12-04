@@ -1,4 +1,4 @@
-=== CalcWise – Financial Calculators ===
+=== WPGenius Financial Calculators ===
 Contributors: wpgenius, mkrndmane
 Tags: calculator, sip calculator, emi calculator, financial calculator, investment calculator
 Requires at least: 6.6

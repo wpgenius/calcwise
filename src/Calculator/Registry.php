@@ -12,8 +12,8 @@
  *
  *     array(
  *         'order'       => 10, // Position in lists (pickers, settings); lower first.
- *         'title'       => __( 'SIP calculator', 'calcwise' ),
- *         'description' => __( 'What a monthly investment grows to.', 'calcwise' ),
+ *         'title'       => __( 'SIP calculator', 'wpgenius-financial-calculators' ),
+ *         'description' => __( 'What a monthly investment grows to.', 'wpgenius-financial-calculators' ),
  *         'fields'      => array(
  *             // Keys are the library's input names.
  *             'monthlyAmount' => array( 'label' => …, 'unit' => 'money', 'default' => 25000, 'min' => 500, 'max' => 1000000, 'step' => 500 ),
@@ -22,17 +22,17 @@
  *             'total' => array( 'label' => …, 'words' => true, 'highlight' => true ),
  *         ),
  *         'chart'       => array(
- *             'label'  => __( 'Growth of the investment by year', 'calcwise' ),
- *             'series' => array( 'invested' => __( 'Amount invested', 'calcwise' ) ),
+ *             'label'  => __( 'Growth of the investment by year', 'wpgenius-financial-calculators' ),
+ *             'series' => array( 'invested' => __( 'Amount invested', 'wpgenius-financial-calculators' ) ),
  *         ),
  *         // Optional: a table that differs from the chart (e.g. a repayment
  *         // schedule). Without it, the table shows the chart's values.
  *         'table'       => array(
- *             'label'   => __( 'Yearly repayment schedule', 'calcwise' ),
- *             'columns' => array( 'balance' => __( 'Balance', 'calcwise' ) ),
+ *             'label'   => __( 'Yearly repayment schedule', 'wpgenius-financial-calculators' ),
+ *             'columns' => array( 'balance' => __( 'Balance', 'wpgenius-financial-calculators' ) ),
  *         ),
  *         // Optional texts the script shows, e.g. warnings with {placeholders}.
- *         'messages'    => array( 'depleted' => __( 'The money runs out in year {year}.', 'calcwise' ) ),
+ *         'messages'    => array( 'depleted' => __( 'The money runs out in year {year}.', 'wpgenius-financial-calculators' ) ),
  *     )
  *
  * Units: money, percent, years, months, number.

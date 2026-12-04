@@ -102,8 +102,14 @@ if [ "$strict" -eq 1 ]; then
 	failed=0
 	fail() { echo "::error::$1"; failed=1; }
 	if [ "$what" = all ] || [ "$what" = pcp ]; then
-		grep -qx 'errors=0 warnings=0' "$out/plugin-check.txt" \
-			|| fail "Plugin Check: $(grep -E '^errors=' "$out/plugin-check.txt" || echo 'no result') (see $out/plugin-check.txt)"
+		# Warnings matching a line of bin/presubmit/accepted-warnings.txt (grep -E
+		# patterns, # comments) are known and accepted; any other warning fails.
+		accepted=bin/presubmit/accepted-warnings.txt
+		open_warnings=$(grep '^WARNING ' "$out/plugin-check.txt" \
+			| { if [ -s "$accepted" ]; then grep -vEf <(grep -Ev '^[[:space:]]*(#|$)' "$accepted"); else cat; fi; } \
+			| wc -l | tr -d ' ') || true
+		grep -qE '^errors=0 warnings=[0-9]+$' "$out/plugin-check.txt" && [ "$open_warnings" -eq 0 ] \
+			|| fail "Plugin Check: $(grep -E '^errors=' "$out/plugin-check.txt" || echo 'no result'), $open_warnings not accepted (see $out/plugin-check.txt)"
 	fi
 	if [ "$what" = all ] || [ "$what" = runtime ]; then
 		for php in "$php_low" "$PHP_HIGH"; do
