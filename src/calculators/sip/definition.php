@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'order'       => 10,
-	'title'       => __( 'SIP calculator', 'calcwise' ),
-	'description' => __( 'What a fixed monthly investment (SIP) grows to.', 'calcwise' ),
+	'title'       => __( 'SIP calculator', 'wpgenius-financial-calculators' ),
+	'description' => __( 'What a fixed monthly investment (SIP) grows to.', 'wpgenius-financial-calculators' ),
 	'fields'      => array(
 		'monthlyAmount' => array(
-			'label'   => __( 'Monthly investment', 'calcwise' ),
+			'label'   => __( 'Monthly investment', 'wpgenius-financial-calculators' ),
 			'unit'    => 'money',
 			'default' => 25000,
 			'min'     => 500,
@@ -23,7 +23,7 @@ return array(
 			'step'    => 500,
 		),
 		'annualRate'    => array(
-			'label'   => __( 'Expected return rate (per year)', 'calcwise' ),
+			'label'   => __( 'Expected return rate (per year)', 'wpgenius-financial-calculators' ),
 			'unit'    => 'percent',
 			'default' => 12,
 			'min'     => 1,
@@ -31,7 +31,7 @@ return array(
 			'step'    => 0.1,
 		),
 		'years'         => array(
-			'label'   => __( 'Time period', 'calcwise' ),
+			'label'   => __( 'Time period', 'wpgenius-financial-calculators' ),
 			'unit'    => 'years',
 			'default' => 10,
 			'min'     => 1,
@@ -41,24 +41,24 @@ return array(
 	),
 	'results'     => array(
 		'invested' => array(
-			'label' => __( 'Amount invested', 'calcwise' ),
+			'label' => __( 'Amount invested', 'wpgenius-financial-calculators' ),
 			'words' => true,
 		),
 		'returns'  => array(
-			'label' => __( 'Estimated returns', 'calcwise' ),
+			'label' => __( 'Estimated returns', 'wpgenius-financial-calculators' ),
 			'words' => true,
 		),
 		'total'    => array(
-			'label'     => __( 'Total value', 'calcwise' ),
+			'label'     => __( 'Total value', 'wpgenius-financial-calculators' ),
 			'words'     => true,
 			'highlight' => true,
 		),
 	),
 	'chart'       => array(
-		'label'  => __( 'Amount invested and total value by year', 'calcwise' ),
+		'label'  => __( 'Amount invested and total value by year', 'wpgenius-financial-calculators' ),
 		'series' => array(
-			'invested' => __( 'Amount invested', 'calcwise' ),
-			'total'    => __( 'Total value', 'calcwise' ),
+			'invested' => __( 'Amount invested', 'wpgenius-financial-calculators' ),
+			'total'    => __( 'Total value', 'wpgenius-financial-calculators' ),
 		),
 	),
 );

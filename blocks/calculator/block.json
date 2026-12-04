@@ -7,7 +7,7 @@
 	"icon": "calculator",
 	"description": "A financial calculator with an animated chart: SIP, lump sum, SWP, goal or EMI.",
 	"keywords": [ "calculator", "sip", "emi", "investment", "loan" ],
-	"textdomain": "calcwise",
+	"textdomain": "wpgenius-financial-calculators",
 	"attributes": {
 		"type": {
 			"type": "string",

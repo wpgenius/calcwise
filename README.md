@@ -15,7 +15,7 @@ Work is planned in [milestones](https://github.com/wpgenius/calcwise/milestones)
 the calculators as a block and a shortcode. Formulas come from
 [financial-calculators-js](https://github.com/wpgenius/financial-calculators-js).
 
-- Slug and text domain: `calcwise`
+- Slug and text domain: `wpgenius-financial-calculators`
 - PHP namespace: `WPGenius\CalcWise`, prefix `calcwise_`, constants `CALCWISE_*`
 
 ## Try it in your browser
