@@ -3,7 +3,7 @@
  * Plugin Name:       Kalcy – Financial Calculators
  * Plugin URI:        https://github.com/wpgenius/kalcy-financial-calculators
  * Description:       SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block or a shortcode.
- * Version:           1.1.6
+ * Version:           1.1.7
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Team WPGenius
@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // The release workflow keeps KALCY_VERSION in sync with the Version header.
-define( 'KALCY_VERSION', '1.1.6' );
+define( 'KALCY_VERSION', '1.1.7' );
 define( 'KALCY_FILE', __FILE__ );
 define( 'KALCY_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KALCY_DIR_URL', plugin_dir_url( __FILE__ ) );
