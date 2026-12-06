@@ -10,7 +10,7 @@ parameters:
 	level: 5
 	phpVersion: 70400
 	paths:
-		- calcwise.php
+		- kalcy-financial-calculators.php
 		- uninstall.php
 		- src
 	bootstrapFiles:

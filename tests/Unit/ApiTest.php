@@ -2,14 +2,14 @@
 /**
  * Tests for the shared helpers in src/Api.php.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Unit;
+namespace WPGenius\Kalcy\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use WPGenius\CalcWise\Api;
-use WPGenius\CalcWise\Tests\TestCase;
+use WPGenius\Kalcy\Api;
+use WPGenius\Kalcy\Tests\TestCase;
 
 /**
  * Api tests.

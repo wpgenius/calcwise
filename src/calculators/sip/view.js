@@ -2,7 +2,7 @@
  * SIP calculator. Fields, results and labels are in definition.php; the
  * formula is the library's sip(); everything else is the shared runtime.
  */
-window.calcwise.register( 'sip', ( element, settings, runtime ) =>
+window.kalcy.register( 'sip', ( element, settings, runtime ) =>
 	runtime.mount( element, settings, {
 		calculate: ( values, calc ) => calc.sip( values ),
 		results: ( result ) => ( {

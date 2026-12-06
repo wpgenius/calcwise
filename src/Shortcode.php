@@ -1,9 +1,9 @@
 <?php
 /**
- * The [calcwise] shortcode.
+ * The [kalcy] shortcode.
  *
- *     [calcwise type="sip"]
- *     [calcwise type="emi" principal="2500000" years="15" years_max="25"]
+ *     [kalcy type="sip"]
+ *     [kalcy type="emi" principal="2500000" years="15" years_max="25"]
  *
  * type: sip, lumpsum, swp, goal or emi.
  * Any field of that calculator can be set: `<field>` for its starting value,
@@ -12,13 +12,13 @@
  * monthlyamount="10000" for the SIP's monthly investment. Values are
  * validated and clamped by the renderer; anything else is ignored.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise;
+namespace WPGenius\Kalcy;
 
-use WPGenius\CalcWise\Calculator\Registry;
-use WPGenius\CalcWise\Calculator\Renderer;
+use WPGenius\Kalcy\Calculator\Registry;
+use WPGenius\Kalcy\Calculator\Renderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +30,7 @@ class Shortcode extends Api {
 	/**
 	 * Shortcode tag.
 	 */
-	const TAG = 'calcwise';
+	const TAG = 'kalcy';
 
 	/**
 	 * Register the shortcode.
@@ -40,7 +40,7 @@ class Shortcode extends Api {
 	}
 
 	/**
-	 * Register [calcwise].
+	 * Register [kalcy].
 	 *
 	 * @return void
 	 */
@@ -107,10 +107,10 @@ class Shortcode extends Api {
 		$types = implode( ', ', array_keys( Registry::all() ) );
 		$text  = '' === $type
 			/* translators: %s: list of calculator types, e.g. "sip, lumpsum, emi". */
-			? sprintf( __( 'CalcWise: add a calculator type, e.g. [calcwise type="sip"]. Types: %s.', 'kalcy-financial-calculators' ), $types )
+			? sprintf( __( 'Kalcy: add a calculator type, e.g. [kalcy type="sip"]. Types: %s.', 'kalcy-financial-calculators' ), $types )
 			/* translators: 1: the type that was asked for, 2: list of calculator types. */
-			: sprintf( __( 'CalcWise: there is no "%1$s" calculator. Types: %2$s.', 'kalcy-financial-calculators' ), $type, $types );
+			: sprintf( __( 'Kalcy: there is no "%1$s" calculator. Types: %2$s.', 'kalcy-financial-calculators' ), $type, $types );
 
-		return '<p class="calcwise-notice">' . esc_html( $text ) . '</p>';
+		return '<p class="kalcy-notice">' . esc_html( $text ) . '</p>';
 	}
 }

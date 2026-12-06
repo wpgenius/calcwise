@@ -1,5 +1,5 @@
 /**
- * Webpack config: the `@wordpress/scripts` defaults plus CalcWise's own entries.
+ * Webpack config: the `@wordpress/scripts` defaults plus Kalcy's own entries.
  *
  * - blocks/<name>/block.json    → build/<name>/          (blocks, found by wp-scripts)
  * - src/runtime/index.js        → build/runtime/index.js (shared runtime: Chart.js, registry)

@@ -4,10 +4,10 @@
  *
  * Other classes extend Api, so inside them you can write self::get_setting( 'key' ).
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise;
+namespace WPGenius\Kalcy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class Api {
 	/**
 	 * Name of the one option that stores every setting (an array).
 	 */
-	const OPTION = 'calcwise_settings';
+	const OPTION = 'kalcy_settings';
 
 	/*
 	 * ------------------------------------------------------------------
@@ -62,7 +62,7 @@ class Api {
 	 * @return string
 	 */
 	public static function asset_url( $path ) {
-		return CALCWISE_DIR_URL . ltrim( $path, '/' );
+		return KALCY_DIR_URL . ltrim( $path, '/' );
 	}
 
 	/**
@@ -73,10 +73,10 @@ class Api {
 	 * @return string
 	 */
 	public static function asset_version( $path ) {
-		$file = CALCWISE_DIR_PATH . ltrim( $path, '/' );
+		$file = KALCY_DIR_PATH . ltrim( $path, '/' );
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_readable( $file ) ) {
 			return (string) filemtime( $file );
 		}
-		return CALCWISE_VERSION;
+		return KALCY_VERSION;
 	}
 }

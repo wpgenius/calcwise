@@ -1,4 +1,4 @@
-Third-party code bundled with CalcWise
+Third-party code bundled with Kalcy
 ======================================
 
 build/runtime/index.js bundles the libraries below. Their minified copies

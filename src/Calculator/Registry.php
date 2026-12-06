@@ -1,6 +1,6 @@
 <?php
 /**
- * The calculators CalcWise knows about.
+ * The calculators Kalcy knows about.
  *
  * Each calculator lives in its own folder, src/calculators/<type>/:
  *
@@ -37,10 +37,10 @@
  *
  * Units: money, percent, years, months, number.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Calculator;
+namespace WPGenius\Kalcy\Calculator;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -69,7 +69,7 @@ class Registry {
 	public static function all() {
 		if ( null === self::$definitions ) {
 			$definitions = array();
-			$files       = glob( CALCWISE_DIR_PATH . 'src/calculators/*/definition.php' );
+			$files       = glob( KALCY_DIR_PATH . 'src/calculators/*/definition.php' );
 			foreach ( $files ? $files : array() as $file ) {
 				$type       = sanitize_key( basename( dirname( $file ) ) );
 				$definition = include $file;
@@ -83,7 +83,7 @@ class Registry {
 			 *
 			 * @param array $definitions Definitions from src/calculators/<type>/definition.php.
 			 */
-			$definitions = apply_filters( 'calcwise_calculators', $definitions );
+			$definitions = apply_filters( 'kalcy_calculators', $definitions );
 
 			self::$definitions = array();
 			foreach ( (array) $definitions as $type => $definition ) {

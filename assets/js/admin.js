@@ -3,5 +3,5 @@
  */
 /* global jQuery */
 jQuery( function ( $ ) {
-	$( '.calcwise-color-field' ).wpColorPicker();
+	$( '.kalcy-color-field' ).wpColorPicker();
 } );

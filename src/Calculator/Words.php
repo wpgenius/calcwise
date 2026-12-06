@@ -7,10 +7,10 @@
  * language instead. Each method returns null while nothing is translated, so
  * English pages don't carry the extra settings.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Calculator;
+namespace WPGenius\Kalcy\Calculator;
 
 defined( 'ABSPATH' ) || exit;
 

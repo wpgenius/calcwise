@@ -1,9 +1,9 @@
 {
-	"name": "wpgenius/calcwise",
-	"description": "CalcWise – Financial Calculators: SIP, lump sum, SWP, goal and EMI calculators with live results and charts.",
+	"name": "wpgenius/kalcy-financial-calculators",
+	"description": "Kalcy – Financial Calculators: SIP, lump sum, SWP, goal and EMI calculators with live results and charts.",
 	"type": "wordpress-plugin",
 	"license": "GPL-3.0-or-later",
-	"homepage": "https://github.com/wpgenius/calcwise",
+	"homepage": "https://github.com/wpgenius/kalcy-financial-calculators",
 	"require": {
 		"php": ">=7.4"
 	},
@@ -48,7 +48,7 @@
 	},
 	"autoload-dev": {
 		"psr-4": {
-			"WPGenius\\CalcWise\\Tests\\": "tests/"
+			"WPGenius\\Kalcy\\Tests\\": "tests/"
 		}
 	}
 }

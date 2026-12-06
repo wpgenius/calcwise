@@ -60,8 +60,8 @@
 		<exclude-pattern>/tests/*</exclude-pattern>
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="calcwise"/>
-				<element value="WPGenius\CalcWise"/>
+				<element value="kalcy"/>
+				<element value="WPGenius\Kalcy"/>
 			</property>
 		</properties>
 	</rule>

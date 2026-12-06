@@ -2,14 +2,14 @@
 /**
  * Tests for src/Calculator/Words.php.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Unit;
+namespace WPGenius\Kalcy\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use WPGenius\CalcWise\Calculator\Words;
-use WPGenius\CalcWise\Tests\TestCase;
+use WPGenius\Kalcy\Calculator\Words;
+use WPGenius\Kalcy\Tests\TestCase;
 
 /**
  * Number words and short units.

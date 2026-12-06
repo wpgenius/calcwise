@@ -12,7 +12,7 @@ SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add t
 
 == Description ==
 
-CalcWise adds financial calculators to your site. Visitors move a slider or type a value, and the results, amounts in words and chart update at once.
+Kalcy adds financial calculators to your site. Visitors move a slider or type a value, and the results, amounts in words and chart update at once.
 
 = Calculators =
 
@@ -24,18 +24,18 @@ CalcWise adds financial calculators to your site. Visitors move a slider or type
 
 = Add a calculator =
 
-* **Block**: add the "CalcWise Calculator" block, or one of its variations (SIP calculator, EMI calculator, …), and pick the calculator. Its sidebar sets each field's starting value and limits for that block.
-* **Shortcode**: `[calcwise type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
+* **Block**: add the "Kalcy Calculator" block, or one of its variations (SIP calculator, EMI calculator, …), and pick the calculator. Its sidebar sets each field's starting value and limits for that block.
+* **Shortcode**: `[kalcy type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
 
 Set a field's starting value or limits in the shortcode with the field name, plus `_min`, `_max` or `_step` for its limits:
 
-`[calcwise type="emi" principal="2500000" years="15" years_max="25"]`
+`[kalcy type="emi" principal="2500000" years="15" years_max="25"]`
 
 Several calculators can be placed on one page.
 
 = Settings =
 
-Settings → CalcWise:
+Settings → Kalcy:
 
 * Currency symbol and its position, digit grouping (Indian: 12,34,567 or international: 1,234,567) and amounts in words.
 * Main and second colour.
@@ -51,14 +51,14 @@ Settings → CalcWise:
 
 = Privacy =
 
-CalcWise doesn't collect, store or send any visitor data. Calculations run in the visitor's browser, it sets no cookies and it loads nothing from other sites.
+Kalcy doesn't collect, store or send any visitor data. Calculations run in the visitor's browser, it sets no cookies and it loads nothing from other sites.
 
 == Installation ==
 
-1. In Plugins → Add New, search for "CalcWise", or upload the zip.
+1. In Plugins → Add New, search for "Kalcy", or upload the zip.
 2. Activate the plugin.
-3. Add the "CalcWise Calculator" block to a page, or paste a shortcode such as `[calcwise type="sip"]`.
-4. Optionally, set the currency, colours and limits in Settings → CalcWise.
+3. Add the "Kalcy Calculator" block to a page, or paste a shortcode such as `[kalcy type="sip"]`.
+4. Optionally, set the currency, colours and limits in Settings → Kalcy.
 
 == Frequently Asked Questions ==
 
@@ -68,17 +68,17 @@ No. The calculators give estimates based on the values entered. They are not fin
 
 = Can I use another currency? =
 
-Yes. Set the currency symbol, its position and the digit grouping in Settings → CalcWise.
+Yes. Set the currency symbol, its position and the digit grouping in Settings → Kalcy.
 
 = Can I change the starting values and limits? =
 
-Yes: for the whole site in Settings → CalcWise, and per calculator in the block sidebar or the shortcode.
+Yes: for the whole site in Settings → Kalcy, and per calculator in the block sidebar or the shortcode.
 
 = How do I translate the calculators? =
 
 All text, including amounts in words and the short units on the chart (K, L, Cr, M), is translatable on translate.wordpress.org or with a plugin such as Loco Translate.
 
-= Which libraries does CalcWise include? =
+= Which libraries does Kalcy include? =
 
 All bundled code is GPL-compatible, loaded from your own site (no CDN), with its readable source in the plugin:
 
@@ -87,7 +87,7 @@ All bundled code is GPL-compatible, loaded from your own site (no CDN), with its
 
 Their licence notices are in `THIRD-PARTY-NOTICES.txt`.
 
-The plugin's own source, including the block, is on [GitHub](https://github.com/wpgenius/calcwise).
+The plugin's own source, including the block, is on [GitHub](https://github.com/wpgenius/kalcy-financial-calculators).
 
 = Is my data deleted when I delete the plugin? =
 
@@ -98,7 +98,7 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 1. The SIP calculator: sliders, results in figures and words, and the growth chart.
 2. The EMI calculator with the principal and interest split and a yearly repayment schedule.
 3. The SWP calculator: balance and withdrawals year by year.
-4. The CalcWise Calculator block and its sidebar in the editor.
+4. The Kalcy Calculator block and its sidebar in the editor.
 5. Settings: currency, number format, colours, disclaimer and each calculator's limits.
 
 == Changelog ==
@@ -140,8 +140,8 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 * Enhancement: SWP (systematic withdrawal) calculator
 * Enhancement: Goal calculator: the monthly investment a goal needs, after inflation
 * Enhancement: EMI calculator with a yearly repayment schedule
-* Enhancement: Shortcode: [calcwise type="…"] with per-field values and limits
-* Enhancement: CalcWise Calculator block, with a variation for each calculator
+* Enhancement: Shortcode: [kalcy type="…"] with per-field values and limits
+* Enhancement: Kalcy Calculator block, with a variation for each calculator
 * Enhancement: Several calculators can share one page
 * Enhancement: Settings: currency, digit grouping, colours, disclaimer and limits
 * Enhancement: Accessibility: keyboard, screen readers and WCAG AA colours

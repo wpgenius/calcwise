@@ -10,7 +10,7 @@ import * as calc from '../../src/vendor/financial-calculators/financial-calculat
  */
 async function specFor( type, settings = {} ) {
 	let spec = null;
-	window.calcwise = {
+	window.kalcy = {
 		register: ( registered, start ) => {
 			expect( registered ).toBe( type );
 			start( document.createElement( 'div' ), settings, {
@@ -26,7 +26,7 @@ async function specFor( type, settings = {} ) {
 }
 
 beforeEach( () => {
-	delete window.calcwise;
+	delete window.kalcy;
 } );
 
 describe( 'SIP', () => {

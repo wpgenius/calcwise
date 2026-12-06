@@ -6,7 +6,7 @@
  *
  * Field keys are the inputs of the library's swp() function.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
 defined( 'ABSPATH' ) || exit;

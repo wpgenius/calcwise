@@ -2,12 +2,12 @@
 /**
  * Admin area (wp-admin): CSS/JS and the Settings link on the Plugins screen.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Admin;
+namespace WPGenius\Kalcy\Admin;
 
-use WPGenius\CalcWise\Api;
+use WPGenius\Kalcy\Api;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ class Admin extends Api {
 	 */
 	public function __construct() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( CALCWISE_FILE ), array( $this, 'add_settings_link' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( KALCY_FILE ), array( $this, 'add_settings_link' ) );
 	}
 
 	/**
@@ -36,8 +36,8 @@ class Admin extends Api {
 		}
 
 		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_style( 'calcwise-admin', self::asset_url( 'assets/css/admin.css' ), array(), self::asset_version( 'assets/css/admin.css' ) );
-		wp_enqueue_script( 'calcwise-admin', self::asset_url( 'assets/js/admin.js' ), array( 'jquery', 'wp-color-picker' ), self::asset_version( 'assets/js/admin.js' ), true );
+		wp_enqueue_style( 'kalcy-admin', self::asset_url( 'assets/css/admin.css' ), array(), self::asset_version( 'assets/css/admin.css' ) );
+		wp_enqueue_script( 'kalcy-admin', self::asset_url( 'assets/js/admin.js' ), array( 'jquery', 'wp-color-picker' ), self::asset_version( 'assets/js/admin.js' ), true );
 	}
 
 	/**

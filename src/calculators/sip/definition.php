@@ -4,7 +4,7 @@
  *
  * Field keys are the inputs of the library's sip() function.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
 defined( 'ABSPATH' ) || exit;

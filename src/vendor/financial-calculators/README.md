@@ -1,6 +1,6 @@
 # financial-calculators (bundled)
 
-Formulas, number formatting and amounts in words for CalcWise.
+Formulas, number formatting and amounts in words for Kalcy.
 
 Source: https://github.com/wpgenius/financial-calculators-js
 Version: 1.2.0
@@ -8,7 +8,7 @@ License: MIT
 
 `financial-calculators.esm.js` is the unmodified ES module build from that
 release. It is bundled into `build/runtime/index.js` and exposed to the
-calculators as `window.calcwise.calc`.
+calculators as `window.kalcy.calc`.
 
 To update: `bin/update-financial-calculators.sh vX.Y.Z`, then `npm run build`.
 Don't edit the file here; change the library and release it instead.

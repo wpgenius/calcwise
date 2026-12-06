@@ -1,26 +1,26 @@
 <?php
 /**
- * Registers every block built into build/ and wires up the CalcWise
+ * Registers every block built into build/ and wires up the Kalcy
  * Calculator block:
  *
  * - one variation per calculator, made from the calculator definitions, so
  *   each calculator can be found by name in the inserter;
- * - the calculator definitions for the block's sidebar (window.calcwiseBlock);
+ * - the calculator definitions for the block's sidebar (window.kalcyBlock);
  * - the calculator scripts and styles inside the editor, so the preview is
  *   the working calculator.
  *
  * Block sources live in blocks/<name>/ (block.json, index.js, edit.js,
  * render.php). `npm run build` compiles them into build/<name>/.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Blocks;
+namespace WPGenius\Kalcy\Blocks;
 
-use WPGenius\CalcWise\Api;
-use WPGenius\CalcWise\Assets;
-use WPGenius\CalcWise\Calculator\Registry;
-use WPGenius\CalcWise\Calculator\Renderer;
+use WPGenius\Kalcy\Api;
+use WPGenius\Kalcy\Assets;
+use WPGenius\Kalcy\Calculator\Registry;
+use WPGenius\Kalcy\Calculator\Renderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ class Blocks extends Api {
 	/**
 	 * Name of the calculator block.
 	 */
-	const CALCULATOR = 'calcwise/calculator';
+	const CALCULATOR = 'kalcy/calculator';
 
 	/**
 	 * Register blocks on init.
@@ -50,7 +50,7 @@ class Blocks extends Api {
 	 * @return void
 	 */
 	public function register_blocks() {
-		$block_files = glob( CALCWISE_DIR_PATH . 'build/*/block.json' );
+		$block_files = glob( KALCY_DIR_PATH . 'build/*/block.json' );
 		foreach ( $block_files ? $block_files : array() as $block_json ) {
 			register_block_type( dirname( $block_json ) );
 		}
@@ -92,7 +92,7 @@ class Blocks extends Api {
 		if ( ! wp_script_is( $handle, 'registered' ) ) {
 			return;
 		}
-		wp_add_inline_script( $handle, 'window.calcwiseBlock = ' . wp_json_encode( array( 'calculators' => self::editor_calculators() ) ) . ';', 'before' );
+		wp_add_inline_script( $handle, 'window.kalcyBlock = ' . wp_json_encode( array( 'calculators' => self::editor_calculators() ) ) . ';', 'before' );
 	}
 
 	/**

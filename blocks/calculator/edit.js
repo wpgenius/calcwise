@@ -1,5 +1,5 @@
 /**
- * Editor for the CalcWise Calculator block: a calculator picker, per-field
+ * Editor for the Kalcy Calculator block: a calculator picker, per-field
  * starting values and limits in the sidebar, and a live preview rendered by
  * the server (the same markup as the front end).
  */
@@ -20,7 +20,7 @@ import { fieldsFor, setFieldValue } from './fields';
  *
  * @return {Object} Type → { title, description, fields }.
  */
-const calculators = () => window.calcwiseBlock?.calculators || {};
+const calculators = () => window.kalcyBlock?.calculators || {};
 
 /**
  * Start the calculators inside the preview each time the server sends new
@@ -37,7 +37,7 @@ function useStartPreview( ref, type ) {
 			return undefined;
 		}
 		const start = () =>
-			node.ownerDocument?.defaultView?.calcwise?.init?.( node );
+			node.ownerDocument?.defaultView?.kalcy?.init?.( node );
 		const observer = new node.ownerDocument.defaultView.MutationObserver(
 			start
 		);
@@ -168,7 +168,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ definition ? (
 					<div ref={ preview }>
 						<ServerSideRender
-							block="calcwise/calculator"
+							block="kalcy/calculator"
 							attributes={ { type, fields } }
 							skipBlockSupportAttributes
 						/>
@@ -177,7 +177,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Placeholder
 						icon="calculator"
 						label={ __(
-							'CalcWise Calculator',
+							'Kalcy Calculator',
 							'kalcy-financial-calculators'
 						) }
 						instructions={

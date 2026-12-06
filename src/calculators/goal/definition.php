@@ -5,7 +5,7 @@
  *
  * Field keys are the inputs of the library's goal() function.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
 defined( 'ABSPATH' ) || exit;

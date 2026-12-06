@@ -6,7 +6,7 @@
  * Written from scratch. Field keys are the inputs of the library's emi()
  * function.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
 defined( 'ABSPATH' ) || exit;

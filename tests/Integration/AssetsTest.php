@@ -2,12 +2,12 @@
 /**
  * Registration of the built scripts and styles.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Integration;
+namespace WPGenius\Kalcy\Tests\Integration;
 
-use WPGenius\CalcWise\Assets;
+use WPGenius\Kalcy\Assets;
 
 /**
  * Assets.
@@ -19,7 +19,7 @@ class AssetsTest extends \WP_UnitTestCase {
 
 		$this->assertTrue( wp_script_is( Assets::RUNTIME, 'registered' ) );
 		$script = wp_scripts()->registered[ Assets::RUNTIME ];
-		$this->assertStringStartsWith( CALCWISE_VERSION . '-', (string) $script->ver );
+		$this->assertStringStartsWith( KALCY_VERSION . '-', (string) $script->ver );
 		$this->assertStringContainsString( 'build/runtime/index.js', $script->src );
 		$this->assertTrue( wp_style_is( Assets::RUNTIME, 'registered' ), 'Runtime styles are registered too.' );
 	}

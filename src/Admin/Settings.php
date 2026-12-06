@@ -14,13 +14,13 @@
  * url, color, time, password, and limits (a calculator's starting values and
  * limits: 'calculator' => type).
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Admin;
+namespace WPGenius\Kalcy\Admin;
 
-use WPGenius\CalcWise\Api;
-use WPGenius\CalcWise\Calculator\Registry;
+use WPGenius\Kalcy\Api;
+use WPGenius\Kalcy\Calculator\Registry;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ class Settings extends Api {
 	/**
 	 * Page slug (Settings → <plugin name>) and settings group.
 	 */
-	const PAGE = 'calcwise_settings';
+	const PAGE = 'kalcy_settings';
 
 	/**
 	 * Register the page and its settings.
@@ -118,9 +118,9 @@ class Settings extends Api {
 			$sections[ 'calculator_' . $type ] = array(
 				'title'       => $definition['title'],
 				'description' => sprintf(
-					/* translators: %s: shortcode, e.g. [calcwise type="sip"]. */
+					/* translators: %s: shortcode, e.g. [kalcy type="sip"]. */
 					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'kalcy-financial-calculators' ),
-					'[calcwise type="' . $type . '"]'
+					'[kalcy type="' . $type . '"]'
 				),
 				'fields'      => array(
 					'limits_' . $type => array(
@@ -150,7 +150,7 @@ class Settings extends Api {
 		 *
 		 * @param array $sections Sections with their fields.
 		 */
-		return apply_filters( 'calcwise_settings_fields', $sections );
+		return apply_filters( 'kalcy_settings_fields', $sections );
 	}
 
 	/**
@@ -189,8 +189,8 @@ class Settings extends Api {
 	 */
 	public function add_page() {
 		add_options_page(
-			__( 'CalcWise', 'kalcy-financial-calculators' ),
-			__( 'CalcWise', 'kalcy-financial-calculators' ),
+			__( 'Kalcy', 'kalcy-financial-calculators' ),
+			__( 'Kalcy', 'kalcy-financial-calculators' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render_page' )
@@ -215,7 +215,7 @@ class Settings extends Api {
 
 		foreach ( self::fields() as $section_id => $section ) {
 			add_settings_section(
-				'calcwise_' . $section_id,
+				'kalcy_' . $section_id,
 				$section['title'],
 				static function () use ( $section ) {
 					if ( ! empty( $section['description'] ) ) {
@@ -228,14 +228,14 @@ class Settings extends Api {
 			foreach ( $section['fields'] as $key => $field ) {
 				$field['key'] = $key;
 				add_settings_field(
-					'calcwise_' . $key,
+					'kalcy_' . $key,
 					esc_html( $field['label'] ),
 					array( $this, 'render_field' ),
 					self::PAGE,
-					'calcwise_' . $section_id,
+					'kalcy_' . $section_id,
 					array(
 						'field'     => $field,
-						'label_for' => in_array( $field['type'], array( 'radio', 'editor' ), true ) ? '' : 'calcwise_' . $key,
+						'label_for' => in_array( $field['type'], array( 'radio', 'editor' ), true ) ? '' : 'kalcy_' . $key,
 					)
 				);
 			}
@@ -361,7 +361,7 @@ class Settings extends Api {
 			return;
 		}
 		?>
-		<div class="wrap calcwise-settings">
+		<div class="wrap kalcy-settings">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 			<form method="post" action="options.php">
 				<?php
@@ -383,7 +383,7 @@ class Settings extends Api {
 	public function render_field( $args ) {
 		$field = $args['field'];
 		$key   = $field['key'];
-		$id    = 'calcwise_' . $key;
+		$id    = 'kalcy_' . $key;
 		$name  = self::OPTION . '[' . $key . ']';
 		$value = self::get_setting( $key );
 		$ph    = isset( $field['placeholder'] ) ? $field['placeholder'] : '';
@@ -463,7 +463,7 @@ class Settings extends Api {
 
 			case 'color':
 				printf(
-					'<input type="text" id="%s" name="%s" value="%s" class="calcwise-color-field" data-default-color="%s">',
+					'<input type="text" id="%s" name="%s" value="%s" class="kalcy-color-field" data-default-color="%s">',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
@@ -514,7 +514,7 @@ class Settings extends Api {
 			'step'    => __( 'Step', 'kalcy-financial-calculators' ),
 		);
 
-		printf( '<table class="calcwise-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'kalcy-financial-calculators' ) );
+		printf( '<table class="kalcy-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'kalcy-financial-calculators' ) );
 		foreach ( $columns as $label ) {
 			echo '<th scope="col">' . esc_html( $label ) . '</th>';
 		}

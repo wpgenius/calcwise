@@ -2,10 +2,10 @@
 /**
  * Base test case: sets up and tears down Brain Monkey for each test.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests;
+namespace WPGenius\Kalcy\Tests;
 
 use Brain\Monkey;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
@@ -30,14 +30,14 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase {
 				return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
 			}
 		);
-		\WPGenius\CalcWise\Calculator\Registry::reset();
+		\WPGenius\Kalcy\Calculator\Registry::reset();
 	}
 
 	/**
 	 * Stop Brain Monkey.
 	 */
 	protected function tearDown(): void {
-		\WPGenius\CalcWise\Calculator\Registry::reset();
+		\WPGenius\Kalcy\Calculator\Registry::reset();
 		Monkey\tearDown();
 		parent::tearDown();
 	}
