@@ -2,10 +2,10 @@
 /**
  * Runs uninstall.php from integration tests.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Integration;
+namespace WPGenius\Kalcy\Tests\Integration;
 
 /**
  * The file declares functions, so it can be loaded only once per test run:
@@ -17,12 +17,12 @@ trait RunsUninstall {
 	 * Run the uninstall routine as WordPress would.
 	 */
 	private function uninstall() {
-		if ( function_exists( 'calcwise_uninstall' ) ) {
-			calcwise_uninstall();
+		if ( function_exists( 'kalcy_uninstall' ) ) {
+			kalcy_uninstall();
 			return;
 		}
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'calcwise/calcwise.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'kalcy-financial-calculators/kalcy-financial-calculators.php' );
 		}
 		require dirname( __DIR__, 2 ) . '/uninstall.php';
 	}

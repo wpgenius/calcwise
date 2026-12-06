@@ -1,5 +1,5 @@
 /**
- * Editor for the CalcWise Calculator block: a calculator picker, per-field
+ * Editor for the Kalcy Calculator block: a calculator picker, per-field
  * starting values and limits in the sidebar, and a live preview rendered by
  * the server (the same markup as the front end).
  */
@@ -20,7 +20,7 @@ import { fieldsFor, setFieldValue } from './fields';
  *
  * @return {Object} Type → { title, description, fields }.
  */
-const calculators = () => window.calcwiseBlock?.calculators || {};
+const calculators = () => window.kalcyBlock?.calculators || {};
 
 /**
  * Start the calculators inside the preview each time the server sends new
@@ -37,7 +37,7 @@ function useStartPreview( ref, type ) {
 			return undefined;
 		}
 		const start = () =>
-			node.ownerDocument?.defaultView?.calcwise?.init?.( node );
+			node.ownerDocument?.defaultView?.kalcy?.init?.( node );
 		const observer = new node.ownerDocument.defaultView.MutationObserver(
 			start
 		);
@@ -57,10 +57,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const definition = all[ type ];
 	const options = [
 		{
-			label: __(
-				'Choose a calculator',
-				'wpgenius-financial-calculators'
-			),
+			label: __( 'Choose a calculator', 'kalcy-financial-calculators' ),
 			value: '',
 		},
 		...Object.entries( all ).map( ( [ value, calc ] ) => ( {
@@ -77,7 +74,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const picker = (
 		<SelectControl
-			label={ __( 'Calculator', 'wpgenius-financial-calculators' ) }
+			label={ __( 'Calculator', 'kalcy-financial-calculators' ) }
 			value={ type }
 			options={ options }
 			onChange={ chooseType }
@@ -107,10 +104,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __(
-						'Calculator',
-						'wpgenius-financial-calculators'
-					) }
+					title={ __( 'Calculator', 'kalcy-financial-calculators' ) }
 				>
 					{ picker }
 					{ definition?.description && (
@@ -130,7 +124,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<p className="description">
 									{ __(
 										'Leave a box empty to use the calculator’s own value.',
-										'wpgenius-financial-calculators'
+										'kalcy-financial-calculators'
 									) }
 								</p>
 								{ numberInput(
@@ -138,7 +132,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									'default',
 									__(
 										'Starting value',
-										'wpgenius-financial-calculators'
+										'kalcy-financial-calculators'
 									),
 									field
 								) }
@@ -147,7 +141,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									'min',
 									__(
 										'Lowest value',
-										'wpgenius-financial-calculators'
+										'kalcy-financial-calculators'
 									),
 									field
 								) }
@@ -156,17 +150,14 @@ export default function Edit( { attributes, setAttributes } ) {
 									'max',
 									__(
 										'Highest value',
-										'wpgenius-financial-calculators'
+										'kalcy-financial-calculators'
 									),
 									field
 								) }
 								{ numberInput(
 									key,
 									'step',
-									__(
-										'Step',
-										'wpgenius-financial-calculators'
-									),
+									__( 'Step', 'kalcy-financial-calculators' ),
 									field
 								) }
 							</PanelBody>
@@ -177,7 +168,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ definition ? (
 					<div ref={ preview }>
 						<ServerSideRender
-							block="calcwise/calculator"
+							block="kalcy/calculator"
 							attributes={ { type, fields } }
 							skipBlockSupportAttributes
 						/>
@@ -186,8 +177,8 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Placeholder
 						icon="calculator"
 						label={ __(
-							'CalcWise Calculator',
-							'wpgenius-financial-calculators'
+							'Kalcy Calculator',
+							'kalcy-financial-calculators'
 						) }
 						instructions={
 							type
@@ -195,13 +186,13 @@ export default function Edit( { attributes, setAttributes } ) {
 										/* translators: %s: calculator type. */
 										__(
 											'The "%s" calculator is not available. Choose another one.',
-											'wpgenius-financial-calculators'
+											'kalcy-financial-calculators'
 										),
 										type
 									)
 								: __(
 										'Choose which calculator to show.',
-										'wpgenius-financial-calculators'
+										'kalcy-financial-calculators'
 									)
 						}
 					>

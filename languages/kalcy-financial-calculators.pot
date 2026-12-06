@@ -2,8 +2,8 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPGenius Financial Calculators 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/calcwise\n"
+"Project-Id-Version: Kalcy – Financial Calculators 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kalcy-financial-calculators\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,30 +12,30 @@ msgstr ""
 "POT-Creation-Date: 2026-11-26T11:15:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: wpgenius-financial-calculators\n"
+"X-Domain: kalcy-financial-calculators\n"
 
 #. Plugin Name of the plugin
-#: calcwise.php:3
-msgid "WPGenius Financial Calculators"
+#: kalcy-financial-calculators.php:3
+msgid "Kalcy – Financial Calculators"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: calcwise.php:4
-msgid "https://github.com/wpgenius/calcwise"
+#: kalcy-financial-calculators.php:4
+msgid "https://github.com/wpgenius/kalcy-financial-calculators"
 msgstr ""
 
 #. Description of the plugin
-#: calcwise.php:5
+#: kalcy-financial-calculators.php:5
 msgid "SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block or a shortcode."
 msgstr ""
 
 #. Author of the plugin
-#: calcwise.php:9
+#: kalcy-financial-calculators.php:9
 msgid "Team WPGenius"
 msgstr ""
 
 #. Author URI of the plugin
-#: calcwise.php:10
+#: kalcy-financial-calculators.php:10
 msgid "https://wpgenius.in"
 msgstr ""
 
@@ -124,7 +124,7 @@ msgstr ""
 msgid "Results are estimates based on the values you enter. They are not financial advice."
 msgstr ""
 
-#. translators: %s: shortcode, e.g. [calcwise type="sip"].
+#. translators: %s: shortcode, e.g. [kalcy type="sip"].
 #: src/Admin/Settings.php:122
 #, php-format
 msgid "Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them."
@@ -148,7 +148,7 @@ msgstr ""
 
 #: src/Admin/Settings.php:192
 #: src/Admin/Settings.php:193
-msgid "CalcWise"
+msgid "Kalcy"
 msgstr ""
 
 #: src/Admin/Settings.php:491
@@ -688,13 +688,13 @@ msgstr ""
 #. translators: %s: list of calculator types, e.g. "sip, lumpsum, emi".
 #: src/Shortcode.php:110
 #, php-format
-msgid "CalcWise: add a calculator type, e.g. [calcwise type=\"sip\"]. Types: %s."
+msgid "Kalcy: add a calculator type, e.g. [kalcy type=\"sip\"]. Types: %s."
 msgstr ""
 
 #. translators: 1: the type that was asked for, 2: list of calculator types.
 #: src/Shortcode.php:112
 #, php-format
-msgid "CalcWise: there is no \"%1$s\" calculator. Types: %2$s."
+msgid "Kalcy: there is no \"%1$s\" calculator. Types: %2$s."
 msgstr ""
 
 #: build/calculator/index.js:1
@@ -718,7 +718,7 @@ msgid "Highest value"
 msgstr ""
 
 #: build/calculator/index.js:1
-msgid "CalcWise Calculator"
+msgid "Kalcy Calculator"
 msgstr ""
 
 #. translators: %s: calculator type.
@@ -733,7 +733,7 @@ msgstr ""
 
 #: build/calculator/block.json
 msgctxt "block title"
-msgid "CalcWise Calculator"
+msgid "Kalcy Calculator"
 msgstr ""
 
 #: build/calculator/block.json

@@ -7,10 +7,10 @@
  * language instead. Each method returns null while nothing is translated, so
  * English pages don't carry the extra settings.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Calculator;
+namespace WPGenius\Kalcy\Calculator;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -58,61 +58,61 @@ class Words {
 		$words = array(
 			'ones'          => array(
 				'',
-				_x( 'One', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Two', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Three', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Four', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Five', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Six', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Seven', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Eight', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Nine', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Ten', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Eleven', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Twelve', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Thirteen', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Fourteen', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Fifteen', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Sixteen', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Seventeen', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Eighteen', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Nineteen', 'number in words', 'wpgenius-financial-calculators' ),
+				_x( 'One', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Two', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Three', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Four', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Five', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Six', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Seven', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Eight', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Nine', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Ten', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Eleven', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Twelve', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Thirteen', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Fourteen', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Fifteen', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Sixteen', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Seventeen', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Eighteen', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Nineteen', 'number in words', 'kalcy-financial-calculators' ),
 			),
 			'tens'          => array(
 				'',
 				'',
-				_x( 'Twenty', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Thirty', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Forty', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Fifty', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Sixty', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Seventy', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Eighty', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Ninety', 'number in words', 'wpgenius-financial-calculators' ),
+				_x( 'Twenty', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Thirty', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Forty', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Fifty', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Sixty', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Seventy', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Eighty', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Ninety', 'number in words', 'kalcy-financial-calculators' ),
 			),
-			'hundred'       => _x( 'Hundred', 'number in words', 'wpgenius-financial-calculators' ),
+			'hundred'       => _x( 'Hundred', 'number in words', 'kalcy-financial-calculators' ),
 			/* translators: Joins hundreds and the rest, as in "One Hundred and Five". Translate as a single space if your language has no such word. */
-			'and'           => _x( 'and', 'number in words', 'wpgenius-financial-calculators' ),
-			'zero'          => _x( 'Zero', 'number in words', 'wpgenius-financial-calculators' ),
-			'minus'         => _x( 'Minus', 'number in words', 'wpgenius-financial-calculators' ),
+			'and'           => _x( 'and', 'number in words', 'kalcy-financial-calculators' ),
+			'zero'          => _x( 'Zero', 'number in words', 'kalcy-financial-calculators' ),
+			'minus'         => _x( 'Minus', 'number in words', 'kalcy-financial-calculators' ),
 			'indian'        => array(
-				'thousand' => _x( 'Thousand', 'number in words', 'wpgenius-financial-calculators' ),
-				'lakh'     => _x( 'Lakh', 'number in words, 1,00,000', 'wpgenius-financial-calculators' ),
-				'crore'    => _x( 'Crore', 'number in words, 1,00,00,000', 'wpgenius-financial-calculators' ),
+				'thousand' => _x( 'Thousand', 'number in words', 'kalcy-financial-calculators' ),
+				'lakh'     => _x( 'Lakh', 'number in words, 1,00,000', 'kalcy-financial-calculators' ),
+				'crore'    => _x( 'Crore', 'number in words, 1,00,00,000', 'kalcy-financial-calculators' ),
 			),
 			'international' => array(
 				'',
-				_x( 'Thousand', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Million', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Billion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Trillion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Quadrillion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Quintillion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Sextillion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Septillion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Octillion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Nonillion', 'number in words', 'wpgenius-financial-calculators' ),
-				_x( 'Decillion', 'number in words', 'wpgenius-financial-calculators' ),
+				_x( 'Thousand', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Million', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Billion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Trillion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Quadrillion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Quintillion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Sextillion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Septillion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Octillion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Nonillion', 'number in words', 'kalcy-financial-calculators' ),
+				_x( 'Decillion', 'number in words', 'kalcy-financial-calculators' ),
 			),
 		);
 
@@ -134,12 +134,12 @@ class Words {
 	 */
 	public static function units() {
 		$units = array(
-			'K'  => _x( 'K', 'short for thousand, after a number', 'wpgenius-financial-calculators' ),
-			'L'  => _x( 'L', 'short for lakh, after a number', 'wpgenius-financial-calculators' ),
-			'Cr' => _x( 'Cr', 'short for crore, after a number', 'wpgenius-financial-calculators' ),
-			'M'  => _x( 'M', 'short for million, after a number', 'wpgenius-financial-calculators' ),
-			'B'  => _x( 'B', 'short for billion, after a number', 'wpgenius-financial-calculators' ),
-			'T'  => _x( 'T', 'short for trillion, after a number', 'wpgenius-financial-calculators' ),
+			'K'  => _x( 'K', 'short for thousand, after a number', 'kalcy-financial-calculators' ),
+			'L'  => _x( 'L', 'short for lakh, after a number', 'kalcy-financial-calculators' ),
+			'Cr' => _x( 'Cr', 'short for crore, after a number', 'kalcy-financial-calculators' ),
+			'M'  => _x( 'M', 'short for million, after a number', 'kalcy-financial-calculators' ),
+			'B'  => _x( 'B', 'short for billion, after a number', 'kalcy-financial-calculators' ),
+			'T'  => _x( 'T', 'short for trillion, after a number', 'kalcy-financial-calculators' ),
 		);
 
 		return self::ENGLISH_UNITS === $units ? null : $units;

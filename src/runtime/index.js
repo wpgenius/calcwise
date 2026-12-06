@@ -1,15 +1,15 @@
 /**
- * CalcWise shared runtime.
+ * Kalcy shared runtime.
  *
- * Loaded once per page (handle `calcwise-runtime`) before any calculator
- * script. It bundles Chart.js (so CalcWise never clashes with another plugin's
+ * Loaded once per page (handle `kalcy-runtime`) before any calculator
+ * script. It bundles Chart.js (so Kalcy never clashes with another plugin's
  * copy) and the financial-calculators library (formulas, number formatting,
  * amounts in words: src/vendor/financial-calculators), and keeps a registry of
  * calculator types.
  *
- * A calculator script (handle `calcwise-<type>`) registers itself:
+ * A calculator script (handle `kalcy-<type>`) registers itself:
  *
- *     window.calcwise.register( 'sip', ( element, settings, runtime ) =>
+ *     window.kalcy.register( 'sip', ( element, settings, runtime ) =>
  *         runtime.mount( element, settings, {
  *             calculate: ( values, calc ) => calc.sip( values ),
  *             results: ( result ) => ( { total: result.total } ),
@@ -19,18 +19,18 @@
  * `runtime.calc` is the financial-calculators library, e.g.
  * `runtime.calc.formatCurrency( 5808477 )` → "₹58,08,477".
  *
- * Every element `.calcwise-calculator[data-calcwise-type="sip"]` on the page is
- * then started once, with the settings from its own `data-calcwise-settings`
+ * Every element `.kalcy-calculator[data-kalcy-type="sip"]` on the page is
+ * then started once, with the settings from its own `data-kalcy-settings`
  * attribute (JSON). Nothing is shared between instances, so several
  * calculators work on one page.
  *
  * Content added later (popups, tabs, page builders) is started with
- * `window.calcwise.init( container )`; `window.calcwise.destroy( container )`
+ * `window.kalcy.init( container )`; `window.kalcy.destroy( container )`
  * stops the calculators in it (charts included) before it is removed or
  * re-rendered. Instances whose markup has left the page are destroyed on the
  * next init() anyway (e.g. the block editor's preview refreshes).
  *
- * `window.calcwise` is the only global CalcWise defines.
+ * `window.kalcy` is the only global Kalcy defines.
  */
 import {
 	ArcElement,
@@ -62,7 +62,7 @@ Chart.register(
 	Tooltip
 );
 
-const SELECTOR = '.calcwise-calculator[data-calcwise-type]';
+const SELECTOR = '.kalcy-calculator[data-kalcy-type]';
 const types = new Map();
 const instances = new Map(); // Element → what start() returned ({ destroy }).
 
@@ -75,12 +75,12 @@ const instances = new Map(); // Element → what start() returned ({ destroy }).
 function stop( element ) {
 	const instance = instances.get( element );
 	instances.delete( element );
-	delete element.dataset.calcwiseReady;
+	delete element.dataset.kalcyReady;
 	try {
 		instance?.destroy?.();
 	} catch ( error ) {
 		// eslint-disable-next-line no-console
-		console.error( 'CalcWise: could not stop a calculator.', error );
+		console.error( 'Kalcy: could not stop a calculator.', error );
 	}
 }
 
@@ -92,7 +92,7 @@ function stop( element ) {
  */
 function readSettings( element ) {
 	try {
-		const settings = JSON.parse( element.dataset.calcwiseSettings || '{}' );
+		const settings = JSON.parse( element.dataset.kalcySettings || '{}' );
 		return settings && typeof settings === 'object' ? settings : {};
 	} catch {
 		return {};
@@ -114,14 +114,14 @@ function init( root = document ) {
 	} );
 
 	root.querySelectorAll( SELECTOR ).forEach( ( element ) => {
-		if ( element.dataset.calcwiseReady ) {
+		if ( element.dataset.kalcyReady ) {
 			return;
 		}
-		const start = types.get( element.dataset.calcwiseType );
+		const start = types.get( element.dataset.kalcyType );
 		if ( ! start ) {
 			return; // Its script hasn't loaded yet; register() starts it.
 		}
-		element.dataset.calcwiseReady = '1';
+		element.dataset.kalcyReady = '1';
 		// One broken calculator must not keep the others from starting.
 		try {
 			instances.set(
@@ -130,7 +130,7 @@ function init( root = document ) {
 			);
 		} catch ( error ) {
 			// eslint-disable-next-line no-console
-			console.error( 'CalcWise: a calculator could not start.', error );
+			console.error( 'Kalcy: a calculator could not start.', error );
 		}
 	} );
 }
@@ -187,4 +187,4 @@ const runtime = Object.freeze( {
 	register,
 } );
 
-window.calcwise = runtime;
+window.kalcy = runtime;

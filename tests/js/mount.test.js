@@ -30,26 +30,26 @@ function markup( id ) {
 		i18n: { year: 'Year', error: 'Please check the values entered.' },
 	};
 	const field = ( key, value, min, max, step, money ) => `
-		<div class="calcwise-field${ money ? ' calcwise-field--money' : '' }" data-field="${ key }">
-			<input class="calcwise-field__number" type="number" min="${ min }" max="${ max }" step="${ step }" value="${ value }" data-default="${ value }">
-			<input class="calcwise-field__range" type="range" min="${ min }" max="${ max }" step="${ step }" value="${ value }">
-			<div class="calcwise-field__limits"><span data-limit="min"></span><span data-limit="max"></span></div>
+		<div class="kalcy-field${ money ? ' kalcy-field--money' : '' }" data-field="${ key }">
+			<input class="kalcy-field__number" type="number" min="${ min }" max="${ max }" step="${ step }" value="${ value }" data-default="${ value }">
+			<input class="kalcy-field__range" type="range" min="${ min }" max="${ max }" step="${ step }" value="${ value }">
+			<div class="kalcy-field__limits"><span data-limit="min"></span><span data-limit="max"></span></div>
 		</div>`;
 	const element = document.createElement( 'div' );
-	element.className = 'calcwise-calculator';
+	element.className = 'kalcy-calculator';
 	element.id = id;
-	element.dataset.calcwiseSettings = JSON.stringify( settings );
+	element.dataset.kalcySettings = JSON.stringify( settings );
 	element.innerHTML = `
 		${ field( 'monthlyAmount', 25000, 500, 1000000, 500, true ) }
 		${ field( 'annualRate', 12, 1, 30, 0.5, false ) }
 		${ field( 'years', 10, 1, 40, 1, false ) }
-		<dl class="calcwise-results">
-			<div class="calcwise-result" data-result="invested" data-format="money"><dt class="calcwise-result__label">Invested</dt><dd class="calcwise-result__value"></dd></div>
-			<div class="calcwise-result" data-result="total" data-format="money" data-highlight><dt class="calcwise-result__label">Total value</dt><dd class="calcwise-result__value"></dd><dd class="calcwise-result__words"></dd></div>
+		<dl class="kalcy-results">
+			<div class="kalcy-result" data-result="invested" data-format="money"><dt class="kalcy-result__label">Invested</dt><dd class="kalcy-result__value"></dd></div>
+			<div class="kalcy-result" data-result="total" data-format="money" data-highlight><dt class="kalcy-result__label">Total value</dt><dd class="kalcy-result__value"></dd><dd class="kalcy-result__words"></dd></div>
 		</dl>
-		<p class="calcwise-message" hidden></p>
-		<figure class="calcwise-chart"><canvas></canvas><details class="calcwise-table"><table><thead></thead><tbody></tbody></table></details></figure>
-		<p data-calcwise-status></p>`;
+		<p class="kalcy-message" hidden></p>
+		<figure class="kalcy-chart"><canvas></canvas><details class="kalcy-table"><table><thead></thead><tbody></tbody></table></details></figure>
+		<p data-kalcy-status></p>`;
 	document.body.appendChild( element );
 	return element;
 }
@@ -85,13 +85,13 @@ const spec = {
 const start = ( element ) =>
 	mount(
 		element,
-		JSON.parse( element.dataset.calcwiseSettings ),
+		JSON.parse( element.dataset.kalcySettings ),
 		{ calc, Chart: FakeChart },
 		spec
 	);
 
 const text = ( element, key ) =>
-	element.querySelector( `[data-result="${ key }"] .calcwise-result__value` )
+	element.querySelector( `[data-result="${ key }"] .kalcy-result__value` )
 		.textContent;
 
 beforeEach( () => {
@@ -108,7 +108,7 @@ describe( 'mount', () => {
 		expect( text( element, 'total' ) ).toBe( '₹58,08,477' );
 		expect( text( element, 'invested' ) ).toBe( '₹30,00,000' );
 		expect(
-			element.querySelector( '.calcwise-result__words' ).textContent
+			element.querySelector( '.kalcy-result__words' ).textContent
 		).toBe(
 			'Fifty Eight Lakh Eight Thousand Four Hundred and Seventy Seven'
 		);
@@ -129,7 +129,7 @@ describe( 'mount', () => {
 		vi.advanceTimersByTime( 700 );
 
 		expect(
-			element.querySelector( '[data-calcwise-status]' ).textContent
+			element.querySelector( '[data-kalcy-status]' ).textContent
 		).toBe( 'Total value: ₹58,08,477.' );
 	} );
 
@@ -137,10 +137,10 @@ describe( 'mount', () => {
 		const element = markup( 'a' );
 		start( element );
 		const number = element.querySelector(
-			'[data-field="years"] .calcwise-field__number'
+			'[data-field="years"] .kalcy-field__number'
 		);
 		const range = element.querySelector(
-			'[data-field="years"] .calcwise-field__range'
+			'[data-field="years"] .kalcy-field__range'
 		);
 
 		range.value = '20';
@@ -156,7 +156,7 @@ describe( 'mount', () => {
 		const element = markup( 'a' );
 		const instance = start( element );
 		const number = element.querySelector(
-			'[data-field="annualRate"] .calcwise-field__number'
+			'[data-field="annualRate"] .kalcy-field__number'
 		);
 
 		number.value = '99';
@@ -173,7 +173,7 @@ describe( 'mount', () => {
 		const element = markup( 'a' );
 		const instance = start( element );
 		const number = element.querySelector(
-			'[data-field="annualRate"] .calcwise-field__number'
+			'[data-field="annualRate"] .kalcy-field__number'
 		);
 
 		number.value = '1';
@@ -191,7 +191,7 @@ describe( 'mount', () => {
 		const other = start( second );
 
 		const years = second.querySelector(
-			'[data-field="years"] .calcwise-field__number'
+			'[data-field="years"] .kalcy-field__number'
 		);
 		years.value = '20';
 		years.dispatchEvent( new Event( 'change' ) );
@@ -215,7 +215,7 @@ describe( 'mount', () => {
 			}
 		);
 
-		const message = element.querySelector( '.calcwise-message' );
+		const message = element.querySelector( '.kalcy-message' );
 		expect( message.hidden ).toBe( false );
 		expect( message.textContent ).toBe(
 			'Please check the values entered.'
@@ -229,7 +229,7 @@ describe( 'robustness', () => {
 		expect( () =>
 			mount(
 				element,
-				JSON.parse( element.dataset.calcwiseSettings ),
+				JSON.parse( element.dataset.kalcySettings ),
 				{ calc, Chart: FakeChart },
 				{
 					...spec,
@@ -239,7 +239,7 @@ describe( 'robustness', () => {
 			)
 		).not.toThrow();
 
-		const message = element.querySelector( '.calcwise-message' );
+		const message = element.querySelector( '.kalcy-message' );
 		expect( message.hidden ).toBe( false );
 		expect( message.textContent ).toBe(
 			'Please check the values entered.'
@@ -252,7 +252,7 @@ describe( 'robustness', () => {
 		let fail = false;
 		const instance = mount(
 			element,
-			JSON.parse( element.dataset.calcwiseSettings ),
+			JSON.parse( element.dataset.kalcySettings ),
 			{ calc, Chart: FakeChart },
 			{
 				...spec,
@@ -272,35 +272,35 @@ describe( 'robustness', () => {
 		expect( text( element, 'total' ) ).toBe( '–' );
 		expect(
 			element.querySelector(
-				'[data-result="total"] .calcwise-result__words'
+				'[data-result="total"] .kalcy-result__words'
 			).textContent
 		).toBe( '' );
 		expect( element.querySelector( 'tbody' ).children ).toHaveLength( 0 );
 	} );
 
 	it( 'renames duplicate IDs so labels and the chart table stay linked', () => {
-		const first = markup( 'calcwise-1' );
-		const second = markup( 'calcwise-1' );
+		const first = markup( 'kalcy-1' );
+		const second = markup( 'kalcy-1' );
 		for ( const element of [ first, second ] ) {
-			element.querySelector( '.calcwise-field__number' ).id =
-				'calcwise-1-monthlyAmount';
+			element.querySelector( '.kalcy-field__number' ).id =
+				'kalcy-1-monthlyAmount';
 			element.insertAdjacentHTML(
 				'afterbegin',
-				'<label for="calcwise-1-monthlyAmount">Monthly</label>'
+				'<label for="kalcy-1-monthlyAmount">Monthly</label>'
 			);
 			element
 				.querySelector( 'canvas' )
-				.setAttribute( 'aria-describedby', 'calcwise-1-table' );
-			element.querySelector( 'table' ).id = 'calcwise-1-table';
+				.setAttribute( 'aria-describedby', 'kalcy-1-table' );
+			element.querySelector( 'table' ).id = 'kalcy-1-table';
 		}
 		start( first );
 		start( second );
 
-		expect( first.id ).toBe( 'calcwise-1' );
-		expect( second.id ).not.toBe( 'calcwise-1' );
+		expect( first.id ).toBe( 'kalcy-1' );
+		expect( second.id ).not.toBe( 'kalcy-1' );
 		const label = second.querySelector( 'label' );
 		expect( second.querySelector( `#${ label.htmlFor }` ) ).toBe(
-			second.querySelector( '.calcwise-field__number' )
+			second.querySelector( '.kalcy-field__number' )
 		);
 		const described = second
 			.querySelector( 'canvas' )
@@ -373,7 +373,7 @@ describe( 'formatting', () => {
 describe( 'separate table', () => {
 	it( 'uses spec.table and its column labels when given', () => {
 		const element = markup( 'a' );
-		const settings = JSON.parse( element.dataset.calcwiseSettings );
+		const settings = JSON.parse( element.dataset.kalcySettings );
 		settings.table = { balance: 'Balance left' };
 		mount(
 			element,
@@ -402,7 +402,7 @@ describe( 'separate table', () => {
 		const element = markup( 'a' );
 		mount(
 			element,
-			JSON.parse( element.dataset.calcwiseSettings ),
+			JSON.parse( element.dataset.kalcySettings ),
 			{ calc, Chart: FakeChart },
 			{
 				...spec,

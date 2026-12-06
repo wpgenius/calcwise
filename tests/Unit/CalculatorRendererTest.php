@@ -2,16 +2,16 @@
 /**
  * Tests for src/Calculator/Renderer.php.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Unit;
+namespace WPGenius\Kalcy\Tests\Unit;
 
 use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
-use WPGenius\CalcWise\Calculator\Registry;
-use WPGenius\CalcWise\Calculator\Renderer;
-use WPGenius\CalcWise\Tests\TestCase;
+use WPGenius\Kalcy\Calculator\Registry;
+use WPGenius\Kalcy\Calculator\Renderer;
+use WPGenius\Kalcy\Tests\TestCase;
 
 /**
  * Renderer tests.
@@ -54,7 +54,7 @@ class CalculatorRendererTest extends TestCase {
 	 * @param bool $built Whether the calculator's script is registered.
 	 */
 	private function demo( $built = true ) {
-		Filters\expectApplied( 'calcwise_calculators' )->andReturn(
+		Filters\expectApplied( 'kalcy_calculators' )->andReturn(
 			array(
 				'demo' => array(
 					'fields'  => self::FIELDS,
@@ -115,9 +115,9 @@ class CalculatorRendererTest extends TestCase {
 
 		$html = Renderer::render( 'demo', array( 'fields' => array( 'amount' => array( 'default' => 5000 ) ) ) );
 
-		$this->assertStringContainsString( 'data-calcwise-type="demo"', $html );
-		$this->assertMatchesRegularExpression( '/data-calcwise-settings="([^"]+)"/', $html );
-		preg_match( '/data-calcwise-settings="([^"]+)"/', $html, $match );
+		$this->assertStringContainsString( 'data-kalcy-type="demo"', $html );
+		$this->assertMatchesRegularExpression( '/data-kalcy-settings="([^"]+)"/', $html );
+		preg_match( '/data-kalcy-settings="([^"]+)"/', $html, $match );
 		$settings = json_decode( html_entity_decode( $match[1], ENT_QUOTES ), true );
 		$this->assertSame( 5000, (int) $settings['fields']['amount']['default'] );
 		$this->assertSame( 'indian', $settings['format']['system'] );
@@ -128,19 +128,19 @@ class CalculatorRendererTest extends TestCase {
 		$this->assertStringContainsString( 'value="5000"', $html );
 		$this->assertStringContainsString( 'Total &lt;b&gt;', $html, 'Labels are escaped.' );
 		$this->assertStringContainsString( 'aria-live="polite"', $html );
-		$this->assertStringContainsString( 'calcwise-result__words', $html );
+		$this->assertStringContainsString( 'kalcy-result__words', $html );
 		$this->assertStringContainsString( '<table', $html );
-		$this->assertStringContainsString( 'Amount<span class="calcwise-sr-only"> (₹)</span></label>', $html, 'The unit is spoken with the label.' );
+		$this->assertStringContainsString( 'Amount<span class="kalcy-sr-only"> (₹)</span></label>', $html, 'The unit is spoken with the label.' );
 		$this->assertStringContainsString( 'type="range"', $html );
 		$this->assertMatchesRegularExpression( '/type="range"[^>]*tabindex="-1" aria-hidden="true"/', $html, 'The duplicate slider is skipped by keyboard and screen readers.' );
-		$this->assertMatchesRegularExpression( '/<canvas role="img" aria-label="Growth" aria-describedby="calcwise-\d+-table">/', $html, 'The chart has a name and points to its table.' );
+		$this->assertMatchesRegularExpression( '/<canvas role="img" aria-label="Growth" aria-describedby="kalcy-\d+-table">/', $html, 'The chart has a name and points to its table.' );
 	}
 
 	public function test_each_instance_gets_its_own_ids() {
 		$this->demo();
 
-		preg_match( '/id="(calcwise-\d+)"/', Renderer::render( 'demo' ), $first );
-		preg_match( '/id="(calcwise-\d+)"/', Renderer::render( 'demo' ), $second );
+		preg_match( '/id="(kalcy-\d+)"/', Renderer::render( 'demo' ), $first );
+		preg_match( '/id="(kalcy-\d+)"/', Renderer::render( 'demo' ), $second );
 
 		$this->assertNotSame( $first[1], $second[1] );
 	}
@@ -155,7 +155,7 @@ class CalculatorRendererTest extends TestCase {
 		);
 
 		$this->assertStringContainsString( 'value="3000"', Renderer::render( 'demo' ) );
-		$this->assertStringContainsString( '--calcwise-accent-2: #123456', Renderer::render( 'demo' ) );
+		$this->assertStringContainsString( '--kalcy-accent-2: #123456', Renderer::render( 'demo' ) );
 		$this->assertStringContainsString( 'value="7000"', Renderer::render( 'demo', array( 'fields' => array( 'amount' => array( 'default' => 7000 ) ) ) ) );
 	}
 }

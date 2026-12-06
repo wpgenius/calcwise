@@ -4,10 +4,10 @@
  *
  * To add a part, create its class in src/ and add it to the list below.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise;
+namespace WPGenius\Kalcy;
 
 defined( 'ABSPATH' ) || exit;
 

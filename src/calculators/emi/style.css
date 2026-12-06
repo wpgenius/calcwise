@@ -1,8 +1,8 @@
 /* EMI: a half doughnut needs less height than a line chart. */
-.calcwise-calculator--emi .calcwise-chart__canvas {
+.kalcy-calculator--emi .kalcy-chart__canvas {
 	height: 220px;
 }
 
-.calcwise-calculator--emi .calcwise-table {
+.kalcy-calculator--emi .kalcy-table {
 	margin-top: 1rem;
 }

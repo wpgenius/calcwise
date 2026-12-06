@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "calcwise/calculator",
-	"title": "CalcWise Calculator",
+	"name": "kalcy/calculator",
+	"title": "Kalcy Calculator",
 	"category": "widgets",
 	"icon": "calculator",
 	"description": "A financial calculator with an animated chart: SIP, lump sum, SWP, goal or EMI.",
 	"keywords": [ "calculator", "sip", "emi", "investment", "loan" ],
-	"textdomain": "wpgenius-financial-calculators",
+	"textdomain": "kalcy-financial-calculators",
 	"attributes": {
 		"type": {
 			"type": "string",

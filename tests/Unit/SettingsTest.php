@@ -2,14 +2,14 @@
 /**
  * Tests for sanitising in src/Admin/Settings.php.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Unit;
+namespace WPGenius\Kalcy\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use WPGenius\CalcWise\Admin\Settings;
-use WPGenius\CalcWise\Tests\TestCase;
+use WPGenius\Kalcy\Admin\Settings;
+use WPGenius\Kalcy\Tests\TestCase;
 
 /**
  * Settings tests.

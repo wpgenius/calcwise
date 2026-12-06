@@ -1,9 +1,9 @@
 {
-	"name": "wpgenius/calcwise",
-	"description": "CalcWise – Financial Calculators: SIP, lump sum, SWP, goal and EMI calculators with live results and charts.",
+	"name": "wpgenius/kalcy-financial-calculators",
+	"description": "Kalcy – Financial Calculators: SIP, lump sum, SWP, goal and EMI calculators with live results and charts.",
 	"type": "wordpress-plugin",
 	"license": "GPL-3.0-or-later",
-	"homepage": "https://github.com/wpgenius/calcwise",
+	"homepage": "https://github.com/wpgenius/kalcy-financial-calculators",
 	"require": {
 		"php": ">=7.4"
 	},
@@ -34,7 +34,7 @@
 		"lint": "parallel-lint --exclude vendor --exclude node_modules .",
 		"phpcs": "phpcs",
 		"phpcbf": "phpcbf",
-		"make-pot": "wp i18n make-pot . languages/wpgenius-financial-calculators.pot --slug=wpgenius-financial-calculators --domain=wpgenius-financial-calculators --exclude=vendor,node_modules,blocks,tests,src/vendor,release,.claude",
+		"make-pot": "wp i18n make-pot . languages/kalcy-financial-calculators.pot --slug=kalcy-financial-calculators --domain=kalcy-financial-calculators --exclude=vendor,node_modules,blocks,tests,src/vendor,release,.claude",
 		"test": "phpunit",
 		"phpstan": "phpstan analyse --memory-limit=1G"
 	},
@@ -48,7 +48,7 @@
 	},
 	"autoload-dev": {
 		"psr-4": {
-			"WPGenius\\CalcWise\\Tests\\": "tests/"
+			"WPGenius\\Kalcy\\Tests\\": "tests/"
 		}
 	}
 }

@@ -5,16 +5,16 @@
  *
  * The markup is complete without JavaScript (labels, inputs, limits, result
  * labels); the calculator's script fills in the results, the chart and the
- * table. Each instance carries its own settings in data-calcwise-settings, so
+ * table. Each instance carries its own settings in data-kalcy-settings, so
  * several calculators work on one page.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Calculator;
+namespace WPGenius\Kalcy\Calculator;
 
-use WPGenius\CalcWise\Api;
-use WPGenius\CalcWise\Assets;
+use WPGenius\Kalcy\Api;
+use WPGenius\Kalcy\Assets;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,7 +50,7 @@ class Renderer {
 
 		$fields   = self::fields( self::site_fields( $type, $definition ), isset( $args['fields'] ) ? (array) $args['fields'] : array() );
 		$format   = self::format();
-		$id       = 'calcwise-' . ( ++self::$count );
+		$id       = 'kalcy-' . ( ++self::$count );
 		$settings = array(
 			'fields'   => array_map(
 				static function ( $field ) {
@@ -63,8 +63,8 @@ class Renderer {
 			'table'    => $definition['table']['columns'],
 			'messages' => $definition['messages'],
 			'i18n'     => array(
-				'year'  => __( 'Year', 'wpgenius-financial-calculators' ),
-				'error' => __( 'Please check the values entered.', 'wpgenius-financial-calculators' ),
+				'year'  => __( 'Year', 'kalcy-financial-calculators' ),
+				'error' => __( 'Please check the values entered.', 'kalcy-financial-calculators' ),
 			),
 		);
 		$words    = Words::number_words();
@@ -78,8 +78,8 @@ class Renderer {
 
 		$style = '';
 		foreach ( array(
-			'accent_color'   => '--calcwise-accent',
-			'accent_color_2' => '--calcwise-accent-2',
+			'accent_color'   => '--kalcy-accent',
+			'accent_color_2' => '--kalcy-accent-2',
 		) as $setting => $property ) {
 			$color = sanitize_hex_color( (string) Api::get_setting( $setting, '' ) );
 			if ( $color ) {
@@ -88,29 +88,29 @@ class Renderer {
 		}
 		$style = '' === $style ? '' : ' style="' . esc_attr( $style ) . '"';
 
-		$html  = '<div class="calcwise-calculator calcwise-calculator--' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '"';
-		$html .= ' data-calcwise-type="' . esc_attr( $type ) . '"';
-		$html .= ' data-calcwise-settings="' . esc_attr( (string) wp_json_encode( $settings ) ) . '"' . $style . '>';
+		$html  = '<div class="kalcy-calculator kalcy-calculator--' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '"';
+		$html .= ' data-kalcy-type="' . esc_attr( $type ) . '"';
+		$html .= ' data-kalcy-settings="' . esc_attr( (string) wp_json_encode( $settings ) ) . '"' . $style . '>';
 
-		$html .= '<div class="calcwise-calculator__body">';
-		$html .= '<div class="calcwise-calculator__inputs">';
+		$html .= '<div class="kalcy-calculator__body">';
+		$html .= '<div class="kalcy-calculator__inputs">';
 		foreach ( $fields as $key => $field ) {
 			$html .= self::field( $id, $key, $field, $format );
 		}
 		$html .= '</div>';
 
-		$html .= '<div class="calcwise-calculator__output">';
+		$html .= '<div class="kalcy-calculator__output">';
 		$html .= self::results( $definition['results'], $format );
-		$html .= '<p class="calcwise-message" role="alert" hidden></p>';
+		$html .= '<p class="kalcy-message" role="alert" hidden></p>';
 		$html .= self::chart( $id, $definition['chart']['label'], $definition['table']['label'] );
 		$html .= '</div>';
 		$html .= '</div>';
 
-		$html .= '<p class="calcwise-sr-only" aria-live="polite" data-calcwise-status></p>';
+		$html .= '<p class="kalcy-sr-only" aria-live="polite" data-kalcy-status></p>';
 
-		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'wpgenius-financial-calculators' ) );
+		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'kalcy-financial-calculators' ) );
 		if ( '' !== trim( $disclaimer ) ) {
-			$html .= '<p class="calcwise-disclaimer">' . esc_html( $disclaimer ) . '</p>';
+			$html .= '<p class="kalcy-disclaimer">' . esc_html( $disclaimer ) . '</p>';
 		}
 
 		$html .= '</div>';
@@ -120,7 +120,7 @@ class Renderer {
 
 	/**
 	 * A calculator's fields with the site-wide starting values and limits from
-	 * Settings → CalcWise applied (validated like any override).
+	 * Settings → Kalcy applied (validated like any override).
 	 *
 	 * @param string               $type       Calculator type.
 	 * @param array<string, mixed> $definition Calculator definition.
@@ -216,7 +216,7 @@ class Renderer {
 		 *
 		 * @param array $allowed Tags and their attributes, as for wp_kses().
 		 */
-		return (array) apply_filters( 'calcwise_allowed_html', $allowed );
+		return (array) apply_filters( 'kalcy_allowed_html', $allowed );
 	}
 
 	/**
@@ -262,12 +262,12 @@ class Renderer {
 				$spoken = '%';
 				break;
 			case 'years':
-				$suffix = _x( 'yr', 'years, short unit after a number', 'wpgenius-financial-calculators' );
-				$spoken = __( 'years', 'wpgenius-financial-calculators' );
+				$suffix = _x( 'yr', 'years, short unit after a number', 'kalcy-financial-calculators' );
+				$spoken = __( 'years', 'kalcy-financial-calculators' );
 				break;
 			case 'months':
-				$suffix = _x( 'mo', 'months, short unit after a number', 'wpgenius-financial-calculators' );
-				$spoken = __( 'months', 'wpgenius-financial-calculators' );
+				$suffix = _x( 'mo', 'months, short unit after a number', 'kalcy-financial-calculators' );
+				$spoken = __( 'months', 'kalcy-financial-calculators' );
 				break;
 		}
 
@@ -279,23 +279,23 @@ class Renderer {
 			esc_attr( self::number( $field['default'] ) )
 		);
 
-		$html  = '<div class="calcwise-field calcwise-field--' . esc_attr( $field['unit'] ) . '" data-field="' . esc_attr( $key ) . '">';
-		$html .= '<label class="calcwise-field__label" for="' . esc_attr( $input_id ) . '">' . esc_html( $field['label'] );
+		$html  = '<div class="kalcy-field kalcy-field--' . esc_attr( $field['unit'] ) . '" data-field="' . esc_attr( $key ) . '">';
+		$html .= '<label class="kalcy-field__label" for="' . esc_attr( $input_id ) . '">' . esc_html( $field['label'] );
 		if ( '' !== $spoken ) {
-			$html .= '<span class="calcwise-sr-only"> (' . esc_html( $spoken ) . ')</span>';
+			$html .= '<span class="kalcy-sr-only"> (' . esc_html( $spoken ) . ')</span>';
 		}
 		$html .= '</label>';
-		$html .= '<div class="calcwise-field__box">';
+		$html .= '<div class="kalcy-field__box">';
 		if ( '' !== $prefix ) {
-			$html .= '<span class="calcwise-field__unit" aria-hidden="true">' . esc_html( $prefix ) . '</span>';
+			$html .= '<span class="kalcy-field__unit" aria-hidden="true">' . esc_html( $prefix ) . '</span>';
 		}
-		$html .= '<input class="calcwise-field__number" type="number" inputmode="decimal" id="' . esc_attr( $input_id ) . '" ' . $attrs . ' data-default="' . esc_attr( self::number( $field['default'] ) ) . '">';
+		$html .= '<input class="kalcy-field__number" type="number" inputmode="decimal" id="' . esc_attr( $input_id ) . '" ' . $attrs . ' data-default="' . esc_attr( self::number( $field['default'] ) ) . '">';
 		if ( '' !== $suffix ) {
-			$html .= '<span class="calcwise-field__unit" aria-hidden="true">' . esc_html( $suffix ) . '</span>';
+			$html .= '<span class="kalcy-field__unit" aria-hidden="true">' . esc_html( $suffix ) . '</span>';
 		}
 		$html .= '</div>';
-		$html .= '<input class="calcwise-field__range" type="range" ' . $attrs . ' tabindex="-1" aria-hidden="true">';
-		$html .= '<div class="calcwise-field__limits" aria-hidden="true"><span data-limit="min">' . esc_html( self::limit( $field['min'], $field['unit'], $prefix, $suffix ) ) . '</span><span data-limit="max">' . esc_html( self::limit( $field['max'], $field['unit'], $prefix, $suffix ) ) . '</span></div>';
+		$html .= '<input class="kalcy-field__range" type="range" ' . $attrs . ' tabindex="-1" aria-hidden="true">';
+		$html .= '<div class="kalcy-field__limits" aria-hidden="true"><span data-limit="min">' . esc_html( self::limit( $field['min'], $field['unit'], $prefix, $suffix ) ) . '</span><span data-limit="max">' . esc_html( self::limit( $field['max'], $field['unit'], $prefix, $suffix ) ) . '</span></div>';
 		$html .= '</div>';
 
 		return $html;
@@ -309,14 +309,14 @@ class Renderer {
 	 * @return string
 	 */
 	private static function results( array $results, array $format ) {
-		$html = '<dl class="calcwise-results">';
+		$html = '<dl class="kalcy-results">';
 		foreach ( $results as $key => $result ) {
-			$class = 'calcwise-result' . ( $result['highlight'] ? ' calcwise-result--highlight' : '' );
+			$class = 'kalcy-result' . ( $result['highlight'] ? ' kalcy-result--highlight' : '' );
 			$html .= '<div class="' . esc_attr( $class ) . '" data-result="' . esc_attr( $key ) . '" data-format="' . esc_attr( $result['format'] ) . '"' . ( $result['highlight'] ? ' data-highlight' : '' ) . '>';
-			$html .= '<dt class="calcwise-result__label">' . esc_html( $result['label'] ) . '</dt>';
-			$html .= '<dd class="calcwise-result__value">&ndash;</dd>';
+			$html .= '<dt class="kalcy-result__label">' . esc_html( $result['label'] ) . '</dt>';
+			$html .= '<dd class="kalcy-result__value">&ndash;</dd>';
 			if ( $result['words'] && $format['words'] ) {
-				$html .= '<dd class="calcwise-result__words"></dd>';
+				$html .= '<dd class="kalcy-result__words"></dd>';
 			}
 			$html .= '</div>';
 		}
@@ -334,12 +334,12 @@ class Renderer {
 	 */
 	private static function chart( $id, $label, $table_label = '' ) {
 		$caption = '' !== $table_label ? $table_label : $label;
-		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'wpgenius-financial-calculators' );
-		$html    = '<figure class="calcwise-chart">';
-		$html   .= '<div class="calcwise-chart__canvas"><canvas role="img" aria-label="' . esc_attr( $label ) . '" aria-describedby="' . esc_attr( $id ) . '-table"></canvas></div>';
-		$html   .= '<details class="calcwise-table">';
+		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'kalcy-financial-calculators' );
+		$html    = '<figure class="kalcy-chart">';
+		$html   .= '<div class="kalcy-chart__canvas"><canvas role="img" aria-label="' . esc_attr( $label ) . '" aria-describedby="' . esc_attr( $id ) . '-table"></canvas></div>';
+		$html   .= '<details class="kalcy-table">';
 		$html   .= '<summary>' . esc_html( $summary ) . '</summary>';
-		$html   .= '<div class="calcwise-table__scroll"><table id="' . esc_attr( $id ) . '-table"><caption>' . esc_html( $caption ) . '</caption><thead></thead><tbody></tbody></table></div>';
+		$html   .= '<div class="kalcy-table__scroll"><table id="' . esc_attr( $id ) . '-table"><caption>' . esc_html( $caption ) . '</caption><thead></thead><tbody></tbody></table></div>';
 		$html   .= '</details>';
 		$html   .= '</figure>';
 		return $html;

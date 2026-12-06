@@ -2,13 +2,13 @@
 /**
  * What uninstall.php keeps and deletes.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Integration;
+namespace WPGenius\Kalcy\Tests\Integration;
 
-use WPGenius\CalcWise\Api;
-use WPGenius\CalcWise\Installer;
+use WPGenius\Kalcy\Api;
+use WPGenius\Kalcy\Installer;
 
 /**
  * Uninstall.

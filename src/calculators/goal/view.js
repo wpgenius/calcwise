@@ -3,7 +3,7 @@
  * definition.php; the formula is the library's goal(); everything else is the
  * shared runtime.
  */
-window.calcwise.register( 'goal', ( element, settings, runtime ) =>
+window.kalcy.register( 'goal', ( element, settings, runtime ) =>
 	runtime.mount( element, settings, {
 		calculate: ( values, calc ) => calc.goal( values ),
 		results: ( result ) => ( {

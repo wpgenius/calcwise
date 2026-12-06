@@ -5,18 +5,18 @@
  * Field keys are the inputs of the library's lumpsum() function. Returns
  * compound once a year.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
 defined( 'ABSPATH' ) || exit;
 
 return array(
 	'order'       => 20,
-	'title'       => __( 'Lump-sum calculator', 'wpgenius-financial-calculators' ),
-	'description' => __( 'What a one-time investment grows to.', 'wpgenius-financial-calculators' ),
+	'title'       => __( 'Lump-sum calculator', 'kalcy-financial-calculators' ),
+	'description' => __( 'What a one-time investment grows to.', 'kalcy-financial-calculators' ),
 	'fields'      => array(
 		'amount'     => array(
-			'label'   => __( 'Investment amount', 'wpgenius-financial-calculators' ),
+			'label'   => __( 'Investment amount', 'kalcy-financial-calculators' ),
 			'unit'    => 'money',
 			'default' => 100000,
 			'min'     => 1000,
@@ -24,7 +24,7 @@ return array(
 			'step'    => 1000,
 		),
 		'annualRate' => array(
-			'label'   => __( 'Expected return rate (per year)', 'wpgenius-financial-calculators' ),
+			'label'   => __( 'Expected return rate (per year)', 'kalcy-financial-calculators' ),
 			'unit'    => 'percent',
 			'default' => 12,
 			'min'     => 1,
@@ -32,7 +32,7 @@ return array(
 			'step'    => 0.1,
 		),
 		'years'      => array(
-			'label'   => __( 'Time period', 'wpgenius-financial-calculators' ),
+			'label'   => __( 'Time period', 'kalcy-financial-calculators' ),
 			'unit'    => 'years',
 			'default' => 10,
 			'min'     => 1,
@@ -42,24 +42,24 @@ return array(
 	),
 	'results'     => array(
 		'invested' => array(
-			'label' => __( 'Amount invested', 'wpgenius-financial-calculators' ),
+			'label' => __( 'Amount invested', 'kalcy-financial-calculators' ),
 			'words' => true,
 		),
 		'returns'  => array(
-			'label' => __( 'Estimated returns', 'wpgenius-financial-calculators' ),
+			'label' => __( 'Estimated returns', 'kalcy-financial-calculators' ),
 			'words' => true,
 		),
 		'total'    => array(
-			'label'     => __( 'Total value', 'wpgenius-financial-calculators' ),
+			'label'     => __( 'Total value', 'kalcy-financial-calculators' ),
 			'words'     => true,
 			'highlight' => true,
 		),
 	),
 	'chart'       => array(
-		'label'  => __( 'Amount invested and total value by year', 'wpgenius-financial-calculators' ),
+		'label'  => __( 'Amount invested and total value by year', 'kalcy-financial-calculators' ),
 		'series' => array(
-			'invested' => __( 'Amount invested', 'wpgenius-financial-calculators' ),
-			'total'    => __( 'Total value', 'wpgenius-financial-calculators' ),
+			'invested' => __( 'Amount invested', 'kalcy-financial-calculators' ),
+			'total'    => __( 'Total value', 'kalcy-financial-calculators' ),
 		),
 	),
 );

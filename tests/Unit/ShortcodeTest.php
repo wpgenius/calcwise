@@ -2,16 +2,16 @@
 /**
  * Tests for src/Shortcode.php.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Unit;
+namespace WPGenius\Kalcy\Tests\Unit;
 
 use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
-use WPGenius\CalcWise\Calculator\Registry;
-use WPGenius\CalcWise\Shortcode;
-use WPGenius\CalcWise\Tests\TestCase;
+use WPGenius\Kalcy\Calculator\Registry;
+use WPGenius\Kalcy\Shortcode;
+use WPGenius\Kalcy\Tests\TestCase;
 
 /**
  * Shortcode tests.
@@ -73,7 +73,7 @@ class ShortcodeTest extends TestCase {
 	}
 
 	public function test_unknown_type_is_hidden_from_visitors() {
-		Filters\expectApplied( 'calcwise_calculators' )->andReturn( array() );
+		Filters\expectApplied( 'kalcy_calculators' )->andReturn( array() );
 		Functions\when( 'current_user_can' )->justReturn( false );
 
 		$this->assertSame( '', Shortcode::render( array( 'type' => 'nope' ) ) );
@@ -81,14 +81,14 @@ class ShortcodeTest extends TestCase {
 	}
 
 	public function test_unknown_type_explains_itself_to_editors() {
-		Filters\expectApplied( 'calcwise_calculators' )->andReturn(
+		Filters\expectApplied( 'kalcy_calculators' )->andReturn(
 			array( 'sip' => array( 'fields' => self::FIELDS ) )
 		);
 		Functions\when( 'current_user_can' )->justReturn( true );
 
 		$html = Shortcode::render( array( 'type' => 'nope<script>' ) );
 
-		$this->assertStringContainsString( 'calcwise-notice', $html );
+		$this->assertStringContainsString( 'kalcy-notice', $html );
 		$this->assertStringContainsString( 'nopescript', $html, 'The type is sanitised before it is shown.' );
 		$this->assertStringContainsString( 'sip', $html );
 		$this->assertStringNotContainsString( '<script>', $html );

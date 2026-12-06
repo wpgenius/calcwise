@@ -2,10 +2,10 @@
 /**
  * Constants the plugin defines at runtime, so PHPStan knows their types.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-define( 'CALCWISE_VERSION', '0.0.0' );
-define( 'CALCWISE_FILE', __DIR__ . '/../../calcwise.php' );
-define( 'CALCWISE_DIR_PATH', __DIR__ . '/../../' );
-define( 'CALCWISE_DIR_URL', 'https://example.test/wp-content/plugins/calcwise/' );
+define( 'KALCY_VERSION', '0.0.0' );
+define( 'KALCY_FILE', __DIR__ . '/../../kalcy-financial-calculators.php' );
+define( 'KALCY_DIR_PATH', __DIR__ . '/../../' );
+define( 'KALCY_DIR_URL', 'https://example.test/wp-content/plugins/kalcy-financial-calculators/' );

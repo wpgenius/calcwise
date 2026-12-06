@@ -2,15 +2,15 @@
 /**
  * Tests for src/Calculator/Registry.php.
  *
- * @package WPGenius\CalcWise
+ * @package WPGenius\Kalcy
  */
 
-namespace WPGenius\CalcWise\Tests\Unit;
+namespace WPGenius\Kalcy\Tests\Unit;
 
 use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
-use WPGenius\CalcWise\Calculator\Registry;
-use WPGenius\CalcWise\Tests\TestCase;
+use WPGenius\Kalcy\Calculator\Registry;
+use WPGenius\Kalcy\Tests\TestCase;
 
 /**
  * Registry tests.
@@ -38,7 +38,7 @@ class CalculatorRegistryTest extends TestCase {
 	 * @param array $definitions Definitions keyed by type.
 	 */
 	private function definitions( array $definitions ) {
-		Filters\expectApplied( 'calcwise_calculators' )->andReturn( $definitions );
+		Filters\expectApplied( 'kalcy_calculators' )->andReturn( $definitions );
 	}
 
 	public function test_fields_are_normalised() {

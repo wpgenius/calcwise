@@ -1,56 +1,56 @@
 /**
- * Shared calculator styles. Everything is scoped to .calcwise-calculator so
+ * Shared calculator styles. Everything is scoped to .kalcy-calculator so
  * the theme is never restyled. Change the look with the custom properties
- * (the accent colour comes from Settings → CalcWise).
+ * (the accent colour comes from Settings → Kalcy).
  *
  * The layout follows the width of the calculator, not the window (container
  * queries), so it fits columns, sidebars and page-builder sections.
  */
-.calcwise-calculator {
-	--calcwise-accent: #2271b1;
-	--calcwise-accent-2: #b3501d;
-	--calcwise-text: inherit;
-	--calcwise-muted: #646970;
-	--calcwise-border: #dcdcde;
-	--calcwise-input-border: #8c8f94;
-	--calcwise-surface: #fff;
-	--calcwise-radius: 8px;
-	--calcwise-gap: 1.5rem;
+.kalcy-calculator {
+	--kalcy-accent: #2271b1;
+	--kalcy-accent-2: #b3501d;
+	--kalcy-text: inherit;
+	--kalcy-muted: #646970;
+	--kalcy-border: #dcdcde;
+	--kalcy-input-border: #8c8f94;
+	--kalcy-surface: #fff;
+	--kalcy-radius: 8px;
+	--kalcy-gap: 1.5rem;
 
 	box-sizing: border-box;
-	color: var(--calcwise-text);
+	color: var(--kalcy-text);
 	container-type: inline-size;
 	display: grid;
 	gap: 1rem;
 	margin-block: 1.5rem;
 }
 
-.calcwise-calculator *,
-.calcwise-calculator *::before,
-.calcwise-calculator *::after {
+.kalcy-calculator *,
+.kalcy-calculator *::before,
+.kalcy-calculator *::after {
 	box-sizing: inherit;
 }
 
-.calcwise-calculator__body {
+.kalcy-calculator__body {
 	display: grid;
-	gap: var(--calcwise-gap);
+	gap: var(--kalcy-gap);
 	grid-template-columns: minmax(0, 1fr);
 }
 
 /* Two columns once the calculator itself is wide enough. */
 @container (min-width: 720px) {
 
-	.calcwise-calculator__body {
+	.kalcy-calculator__body {
 		align-items: start;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	}
 }
 
-.calcwise-calculator__inputs,
-.calcwise-calculator__output {
-	background: var(--calcwise-surface);
-	border: 1px solid var(--calcwise-border);
-	border-radius: var(--calcwise-radius);
+.kalcy-calculator__inputs,
+.kalcy-calculator__output {
+	background: var(--kalcy-surface);
+	border: 1px solid var(--kalcy-border);
+	border-radius: var(--kalcy-radius);
 	display: grid;
 	gap: 1.25rem;
 	min-width: 0;
@@ -58,35 +58,35 @@
 }
 
 /* Fields */
-.calcwise-field {
+.kalcy-field {
 	display: grid;
 	gap: 0.5rem;
 	grid-template-columns: minmax(0, 1fr) auto;
 }
 
-.calcwise-field__label {
+.kalcy-field__label {
 	align-self: center;
 	font-weight: 600;
 }
 
-.calcwise-field__box {
+.kalcy-field__box {
 	align-items: center;
 
 	/* Input borders need 3:1 contrast (WCAG 1.4.11);
 	 * card borders are decorative. */
-	border: 1px solid var(--calcwise-input-border);
-	border-radius: calc(var(--calcwise-radius) / 2);
+	border: 1px solid var(--kalcy-input-border);
+	border-radius: calc(var(--kalcy-radius) / 2);
 	display: inline-flex;
 	gap: 0.25rem;
 	padding: 0.25rem 0.5rem;
 }
 
-.calcwise-field__box:focus-within {
-	border-color: var(--calcwise-accent);
-	box-shadow: 0 0 0 1px var(--calcwise-accent);
+.kalcy-field__box:focus-within {
+	border-color: var(--kalcy-accent);
+	box-shadow: 0 0 0 1px var(--kalcy-accent);
 }
 
-.calcwise-field__number {
+.kalcy-field__number {
 	appearance: textfield;
 	background: transparent;
 	border: 0;
@@ -99,23 +99,23 @@
 	width: 9ch;
 }
 
-.calcwise-field__number:focus {
+.kalcy-field__number:focus {
 	outline: none;
 }
 
-.calcwise-field__unit {
-	color: var(--calcwise-muted);
+.kalcy-field__unit {
+	color: var(--kalcy-muted);
 }
 
-.calcwise-field__range {
-	accent-color: var(--calcwise-accent);
+.kalcy-field__range {
+	accent-color: var(--kalcy-accent);
 	grid-column: 1 / -1;
 	margin: 0;
 	width: 100%;
 }
 
-.calcwise-field__limits {
-	color: var(--calcwise-muted);
+.kalcy-field__limits {
+	color: var(--kalcy-muted);
 	display: flex;
 	font-size: 0.8125em;
 	grid-column: 1 / -1;
@@ -123,23 +123,23 @@
 }
 
 /* Results */
-.calcwise-results {
+.kalcy-results {
 	display: grid;
 	gap: 0.75rem;
 	margin: 0;
 }
 
-.calcwise-result {
+.kalcy-result {
 	display: grid;
 	gap: 0.125rem;
 }
 
-.calcwise-result__label {
-	color: var(--calcwise-muted);
+.kalcy-result__label {
+	color: var(--kalcy-muted);
 	font-size: 0.875em;
 }
 
-.calcwise-result__value {
+.kalcy-result__value {
 	font-size: 1.375em;
 	overflow-wrap: anywhere;
 	font-variant-numeric: tabular-nums;
@@ -147,75 +147,75 @@
 	margin: 0;
 }
 
-.calcwise-result--highlight .calcwise-result__value {
-	color: var(--calcwise-accent);
+.kalcy-result--highlight .kalcy-result__value {
+	color: var(--kalcy-accent);
 	font-size: 1.75em;
 }
 
-.calcwise-result__words {
-	color: var(--calcwise-muted);
+.kalcy-result__words {
+	color: var(--kalcy-muted);
 	font-size: 0.8125em;
 	margin: 0;
 }
 
-.calcwise-message {
+.kalcy-message {
 	background: #fcf9e8;
 	border-inline-start: 4px solid #dba617;
 	margin: 0;
 	padding: 0.5rem 0.75rem;
 }
 
-.calcwise-message[hidden] {
+.kalcy-message[hidden] {
 	display: none;
 }
 
 /* Chart and its table */
-.calcwise-chart {
+.kalcy-chart {
 	margin: 0;
 	min-width: 0;
 }
 
-.calcwise-chart__canvas {
+.kalcy-chart__canvas {
 	height: 280px;
 	position: relative;
 }
 
-.calcwise-table {
+.kalcy-table {
 	font-size: 0.875em;
 	margin-top: 0.75rem;
 }
 
-.calcwise-table summary {
-	color: var(--calcwise-accent);
+.kalcy-table summary {
+	color: var(--kalcy-accent);
 	cursor: pointer;
 }
 
-.calcwise-table summary:focus-visible {
+.kalcy-table summary:focus-visible {
 	border-radius: 2px;
-	outline: 2px solid var(--calcwise-accent);
+	outline: 2px solid var(--kalcy-accent);
 	outline-offset: 2px;
 }
 
 /* Windows high contrast: keep the focus ring on the input box visible. */
 @media (forced-colors: active) {
 
-	.calcwise-field__box:focus-within {
+	.kalcy-field__box:focus-within {
 		outline: 2px solid CanvasText;
 	}
 }
 
-.calcwise-table__scroll {
+.kalcy-table__scroll {
 	max-height: 320px;
 	overflow: auto;
 }
 
-.calcwise-table table {
+.kalcy-table table {
 	border-collapse: collapse;
 	font-variant-numeric: tabular-nums;
 	width: 100%;
 }
 
-.calcwise-table caption {
+.kalcy-table caption {
 	clip-path: inset(50%);
 	height: 1px;
 	overflow: hidden;
@@ -224,25 +224,25 @@
 	width: 1px;
 }
 
-.calcwise-table th,
-.calcwise-table td {
-	border-bottom: 1px solid var(--calcwise-border);
+.kalcy-table th,
+.kalcy-table td {
+	border-bottom: 1px solid var(--kalcy-border);
 	padding: 0.375rem 0.5rem;
 	text-align: end;
 }
 
-.calcwise-table th[scope="row"],
-.calcwise-table thead th:first-child {
+.kalcy-table th[scope="row"],
+.kalcy-table thead th:first-child {
 	text-align: start;
 }
 
-.calcwise-disclaimer {
-	color: var(--calcwise-muted);
+.kalcy-disclaimer {
+	color: var(--kalcy-muted);
 	font-size: 0.8125em;
 	margin: 0;
 }
 
-.calcwise-sr-only {
+.kalcy-sr-only {
 	clip-path: inset(50%);
 	height: 1px;
 	margin: -1px;
@@ -257,13 +257,13 @@
  * calculator spans a very wide area); next to the inputs they stack, so long
  * amounts and their words have room.
  */
-.calcwise-calculator__output {
+.kalcy-calculator__output {
 	container-type: inline-size;
 }
 
 @container (min-width: 48rem) {
 
-	.calcwise-results {
+	.kalcy-results {
 		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 	}
 }
