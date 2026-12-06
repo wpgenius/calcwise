@@ -1,4 +1,4 @@
-=== WPGenius Financial Calculators ===
+=== Kalcy – Financial Calculators ===
 Contributors: wpgenius, mkrndmane
 Tags: calculator, sip calculator, emi calculator, financial calculator, investment calculator
 Requires at least: 6.6
@@ -105,7 +105,7 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 
 = 1.1.6 - 2026-12-04 =
 
-* Maintenance: Rename the plugin to WPGenius Financial Calculators
+* Maintenance: Rename the plugin to Kalcy – Financial Calculators
 
 = 1.1.5 - 2026-12-04 =
 

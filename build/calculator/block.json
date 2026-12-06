@@ -13,7 +13,7 @@
     "investment",
     "loan"
   ],
-  "textdomain": "wpgenius-financial-calculators",
+  "textdomain": "kalcy-financial-calculators",
   "attributes": {
     "type": {
       "type": "string",

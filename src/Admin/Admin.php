@@ -48,7 +48,7 @@ class Admin extends Api {
 	 */
 	public function add_settings_link( $links ) {
 		$url = admin_url( 'options-general.php?page=' . Settings::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'wpgenius-financial-calculators' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'kalcy-financial-calculators' ) . '</a>' );
 		return $links;
 	}
 }

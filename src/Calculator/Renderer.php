@@ -63,8 +63,8 @@ class Renderer {
 			'table'    => $definition['table']['columns'],
 			'messages' => $definition['messages'],
 			'i18n'     => array(
-				'year'  => __( 'Year', 'wpgenius-financial-calculators' ),
-				'error' => __( 'Please check the values entered.', 'wpgenius-financial-calculators' ),
+				'year'  => __( 'Year', 'kalcy-financial-calculators' ),
+				'error' => __( 'Please check the values entered.', 'kalcy-financial-calculators' ),
 			),
 		);
 		$words    = Words::number_words();
@@ -108,7 +108,7 @@ class Renderer {
 
 		$html .= '<p class="calcwise-sr-only" aria-live="polite" data-calcwise-status></p>';
 
-		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'wpgenius-financial-calculators' ) );
+		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'kalcy-financial-calculators' ) );
 		if ( '' !== trim( $disclaimer ) ) {
 			$html .= '<p class="calcwise-disclaimer">' . esc_html( $disclaimer ) . '</p>';
 		}
@@ -262,12 +262,12 @@ class Renderer {
 				$spoken = '%';
 				break;
 			case 'years':
-				$suffix = _x( 'yr', 'years, short unit after a number', 'wpgenius-financial-calculators' );
-				$spoken = __( 'years', 'wpgenius-financial-calculators' );
+				$suffix = _x( 'yr', 'years, short unit after a number', 'kalcy-financial-calculators' );
+				$spoken = __( 'years', 'kalcy-financial-calculators' );
 				break;
 			case 'months':
-				$suffix = _x( 'mo', 'months, short unit after a number', 'wpgenius-financial-calculators' );
-				$spoken = __( 'months', 'wpgenius-financial-calculators' );
+				$suffix = _x( 'mo', 'months, short unit after a number', 'kalcy-financial-calculators' );
+				$spoken = __( 'months', 'kalcy-financial-calculators' );
 				break;
 		}
 
@@ -334,7 +334,7 @@ class Renderer {
 	 */
 	private static function chart( $id, $label, $table_label = '' ) {
 		$caption = '' !== $table_label ? $table_label : $label;
-		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'wpgenius-financial-calculators' );
+		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'kalcy-financial-calculators' );
 		$html    = '<figure class="calcwise-chart">';
 		$html   .= '<div class="calcwise-chart__canvas"><canvas role="img" aria-label="' . esc_attr( $label ) . '" aria-describedby="' . esc_attr( $id ) . '-table"></canvas></div>';
 		$html   .= '<details class="calcwise-table">';

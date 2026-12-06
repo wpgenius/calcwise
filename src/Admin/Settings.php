@@ -50,65 +50,65 @@ class Settings extends Api {
 	public static function fields() {
 		$sections = array(
 			'numbers'    => array(
-				'title'       => __( 'Numbers and currency', 'wpgenius-financial-calculators' ),
-				'description' => __( 'How amounts are written in every calculator.', 'wpgenius-financial-calculators' ),
+				'title'       => __( 'Numbers and currency', 'kalcy-financial-calculators' ),
+				'description' => __( 'How amounts are written in every calculator.', 'kalcy-financial-calculators' ),
 				'fields'      => array(
 					'currency_symbol'   => array(
 						'type'    => 'text',
-						'label'   => __( 'Currency symbol', 'wpgenius-financial-calculators' ),
+						'label'   => __( 'Currency symbol', 'kalcy-financial-calculators' ),
 						'default' => '₹',
 					),
 					'currency_position' => array(
 						'type'    => 'select',
-						'label'   => __( 'Symbol position', 'wpgenius-financial-calculators' ),
+						'label'   => __( 'Symbol position', 'kalcy-financial-calculators' ),
 						'default' => 'before',
 						'options' => array(
-							'before' => __( 'Before the amount (₹1,500)', 'wpgenius-financial-calculators' ),
-							'after'  => __( 'After the amount (1,500 €)', 'wpgenius-financial-calculators' ),
+							'before' => __( 'Before the amount (₹1,500)', 'kalcy-financial-calculators' ),
+							'after'  => __( 'After the amount (1,500 €)', 'kalcy-financial-calculators' ),
 						),
 					),
 					'number_system'     => array(
 						'type'    => 'select',
-						'label'   => __( 'Digit grouping', 'wpgenius-financial-calculators' ),
+						'label'   => __( 'Digit grouping', 'kalcy-financial-calculators' ),
 						'default' => 'indian',
 						'options' => array(
-							'indian'        => __( 'Indian: 12,34,567 (lakh, crore)', 'wpgenius-financial-calculators' ),
-							'international' => __( 'International: 1,234,567 (million, billion)', 'wpgenius-financial-calculators' ),
+							'indian'        => __( 'Indian: 12,34,567 (lakh, crore)', 'kalcy-financial-calculators' ),
+							'international' => __( 'International: 1,234,567 (million, billion)', 'kalcy-financial-calculators' ),
 						),
 					),
 					'amount_in_words'   => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Amounts in words', 'wpgenius-financial-calculators' ),
-						'description' => __( 'Show results in words too, e.g. "Two Lakh Fifty Thousand" or "Two Hundred and Fifty Thousand".', 'wpgenius-financial-calculators' ),
+						'label'       => __( 'Amounts in words', 'kalcy-financial-calculators' ),
+						'description' => __( 'Show results in words too, e.g. "Two Lakh Fifty Thousand" or "Two Hundred and Fifty Thousand".', 'kalcy-financial-calculators' ),
 						'default'     => 1,
 					),
 				),
 			),
 			'look'       => array(
-				'title'  => __( 'Colours', 'wpgenius-financial-calculators' ),
+				'title'  => __( 'Colours', 'kalcy-financial-calculators' ),
 				'fields' => array(
 					'accent_color'   => array(
 						'type'        => 'color',
-						'label'       => __( 'Main colour', 'wpgenius-financial-calculators' ),
-						'description' => __( 'Highlighted result, sliders and the first chart series.', 'wpgenius-financial-calculators' ),
+						'label'       => __( 'Main colour', 'kalcy-financial-calculators' ),
+						'description' => __( 'Highlighted result, sliders and the first chart series.', 'kalcy-financial-calculators' ),
 						'default'     => '#2271b1',
 					),
 					'accent_color_2' => array(
 						'type'        => 'color',
-						'label'       => __( 'Second colour', 'wpgenius-financial-calculators' ),
-						'description' => __( 'The second chart series.', 'wpgenius-financial-calculators' ),
+						'label'       => __( 'Second colour', 'kalcy-financial-calculators' ),
+						'description' => __( 'The second chart series.', 'kalcy-financial-calculators' ),
 						'default'     => '#b3501d',
 					),
 				),
 			),
 			'disclaimer' => array(
-				'title'  => __( 'Disclaimer', 'wpgenius-financial-calculators' ),
+				'title'  => __( 'Disclaimer', 'kalcy-financial-calculators' ),
 				'fields' => array(
 					'disclaimer' => array(
 						'type'        => 'textarea',
-						'label'       => __( 'Text under every calculator', 'wpgenius-financial-calculators' ),
-						'description' => __( 'Leave empty to show no disclaimer.', 'wpgenius-financial-calculators' ),
-						'default'     => __( 'Results are estimates based on the values you enter. They are not financial advice.', 'wpgenius-financial-calculators' ),
+						'label'       => __( 'Text under every calculator', 'kalcy-financial-calculators' ),
+						'description' => __( 'Leave empty to show no disclaimer.', 'kalcy-financial-calculators' ),
+						'default'     => __( 'Results are estimates based on the values you enter. They are not financial advice.', 'kalcy-financial-calculators' ),
 					),
 				),
 			),
@@ -119,13 +119,13 @@ class Settings extends Api {
 				'title'       => $definition['title'],
 				'description' => sprintf(
 					/* translators: %s: shortcode, e.g. [calcwise type="sip"]. */
-					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'wpgenius-financial-calculators' ),
+					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'kalcy-financial-calculators' ),
 					'[calcwise type="' . $type . '"]'
 				),
 				'fields'      => array(
 					'limits_' . $type => array(
 						'type'       => 'limits',
-						'label'      => __( 'Values', 'wpgenius-financial-calculators' ),
+						'label'      => __( 'Values', 'kalcy-financial-calculators' ),
 						'calculator' => $type,
 						'default'    => array(),
 					),
@@ -134,12 +134,12 @@ class Settings extends Api {
 		}
 
 		$sections['advanced'] = array(
-			'title'  => __( 'Advanced', 'wpgenius-financial-calculators' ),
+			'title'  => __( 'Advanced', 'kalcy-financial-calculators' ),
 			'fields' => array(
 				'delete_data' => array(
 					'type'        => 'checkbox',
-					'label'       => __( 'Delete data on uninstall', 'wpgenius-financial-calculators' ),
-					'description' => __( 'When the plugin is deleted, also delete its settings.', 'wpgenius-financial-calculators' ),
+					'label'       => __( 'Delete data on uninstall', 'kalcy-financial-calculators' ),
+					'description' => __( 'When the plugin is deleted, also delete its settings.', 'kalcy-financial-calculators' ),
 					'default'     => 0,
 				),
 			),
@@ -189,8 +189,8 @@ class Settings extends Api {
 	 */
 	public function add_page() {
 		add_options_page(
-			__( 'CalcWise', 'wpgenius-financial-calculators' ),
-			__( 'CalcWise', 'wpgenius-financial-calculators' ),
+			__( 'CalcWise', 'kalcy-financial-calculators' ),
+			__( 'CalcWise', 'kalcy-financial-calculators' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render_page' )
@@ -488,7 +488,7 @@ class Settings extends Api {
 		}
 
 		if ( ! empty( $field['vars'] ) ) {
-			echo '<p class="description">' . esc_html__( 'You can use:', 'wpgenius-financial-calculators' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
+			echo '<p class="description">' . esc_html__( 'You can use:', 'kalcy-financial-calculators' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
 		}
 	}
 
@@ -508,13 +508,13 @@ class Settings extends Api {
 			return;
 		}
 		$columns = array(
-			'default' => __( 'Starting value', 'wpgenius-financial-calculators' ),
-			'min'     => __( 'Lowest', 'wpgenius-financial-calculators' ),
-			'max'     => __( 'Highest', 'wpgenius-financial-calculators' ),
-			'step'    => __( 'Step', 'wpgenius-financial-calculators' ),
+			'default' => __( 'Starting value', 'kalcy-financial-calculators' ),
+			'min'     => __( 'Lowest', 'kalcy-financial-calculators' ),
+			'max'     => __( 'Highest', 'kalcy-financial-calculators' ),
+			'step'    => __( 'Step', 'kalcy-financial-calculators' ),
 		);
 
-		printf( '<table class="calcwise-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'wpgenius-financial-calculators' ) );
+		printf( '<table class="calcwise-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'kalcy-financial-calculators' ) );
 		foreach ( $columns as $label ) {
 			echo '<th scope="col">' . esc_html( $label ) . '</th>';
 		}
@@ -530,7 +530,7 @@ class Settings extends Api {
 					esc_attr( $saved ),
 					esc_attr( (string) ( 0 + $def[ $prop ] ) ),
 					/* translators: 1: field name, e.g. "Monthly investment"; 2: column, e.g. "Lowest". */
-					esc_attr( sprintf( __( '%1$s: %2$s', 'wpgenius-financial-calculators' ), $def['label'], $label ) )
+					esc_attr( sprintf( __( '%1$s: %2$s', 'kalcy-financial-calculators' ), $def['label'], $label ) )
 				);
 			}
 			echo '</tr>';

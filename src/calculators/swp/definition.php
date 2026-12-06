@@ -13,11 +13,11 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'order'       => 30,
-	'title'       => __( 'SWP calculator', 'wpgenius-financial-calculators' ),
-	'description' => __( 'What is left after fixed monthly withdrawals (systematic withdrawal plan).', 'wpgenius-financial-calculators' ),
+	'title'       => __( 'SWP calculator', 'kalcy-financial-calculators' ),
+	'description' => __( 'What is left after fixed monthly withdrawals (systematic withdrawal plan).', 'kalcy-financial-calculators' ),
 	'fields'      => array(
 		'investment'        => array(
-			'label'   => __( 'Total investment', 'wpgenius-financial-calculators' ),
+			'label'   => __( 'Total investment', 'kalcy-financial-calculators' ),
 			'unit'    => 'money',
 			'default' => 1000000,
 			'min'     => 10000,
@@ -25,7 +25,7 @@ return array(
 			'step'    => 10000,
 		),
 		'monthlyWithdrawal' => array(
-			'label'   => __( 'Monthly withdrawal', 'wpgenius-financial-calculators' ),
+			'label'   => __( 'Monthly withdrawal', 'kalcy-financial-calculators' ),
 			'unit'    => 'money',
 			'default' => 10000,
 			'min'     => 500,
@@ -33,7 +33,7 @@ return array(
 			'step'    => 500,
 		),
 		'annualRate'        => array(
-			'label'   => __( 'Expected return rate (per year)', 'wpgenius-financial-calculators' ),
+			'label'   => __( 'Expected return rate (per year)', 'kalcy-financial-calculators' ),
 			'unit'    => 'percent',
 			'default' => 10,
 			'min'     => 1,
@@ -41,7 +41,7 @@ return array(
 			'step'    => 0.1,
 		),
 		'years'             => array(
-			'label'   => __( 'Time period', 'wpgenius-financial-calculators' ),
+			'label'   => __( 'Time period', 'kalcy-financial-calculators' ),
 			'unit'    => 'years',
 			'default' => 10,
 			'min'     => 1,
@@ -51,28 +51,28 @@ return array(
 	),
 	'results'     => array(
 		'investment'     => array(
-			'label' => __( 'Total investment', 'wpgenius-financial-calculators' ),
+			'label' => __( 'Total investment', 'kalcy-financial-calculators' ),
 			'words' => true,
 		),
 		'totalWithdrawn' => array(
-			'label' => __( 'Total withdrawn', 'wpgenius-financial-calculators' ),
+			'label' => __( 'Total withdrawn', 'kalcy-financial-calculators' ),
 			'words' => true,
 		),
 		'finalBalance'   => array(
-			'label'     => __( 'Final value', 'wpgenius-financial-calculators' ),
+			'label'     => __( 'Final value', 'kalcy-financial-calculators' ),
 			'words'     => true,
 			'highlight' => true,
 		),
 	),
 	'chart'       => array(
-		'label'  => __( 'Remaining balance and total withdrawn by year', 'wpgenius-financial-calculators' ),
+		'label'  => __( 'Remaining balance and total withdrawn by year', 'kalcy-financial-calculators' ),
 		'series' => array(
-			'balance'   => __( 'Remaining balance', 'wpgenius-financial-calculators' ),
-			'withdrawn' => __( 'Total withdrawn', 'wpgenius-financial-calculators' ),
+			'balance'   => __( 'Remaining balance', 'kalcy-financial-calculators' ),
+			'withdrawn' => __( 'Total withdrawn', 'kalcy-financial-calculators' ),
 		),
 	),
 	'messages'    => array(
 		/* translators: {year} and {month} are numbers, e.g. "year 8, month 3". Keep the braces. */
-		'depleted' => __( 'The money runs out in year {year}, month {month}. Lower the monthly withdrawal to make it last longer.', 'wpgenius-financial-calculators' ),
+		'depleted' => __( 'The money runs out in year {year}, month {month}. Lower the monthly withdrawal to make it last longer.', 'kalcy-financial-calculators' ),
 	),
 );

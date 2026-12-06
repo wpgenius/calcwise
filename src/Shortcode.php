@@ -107,9 +107,9 @@ class Shortcode extends Api {
 		$types = implode( ', ', array_keys( Registry::all() ) );
 		$text  = '' === $type
 			/* translators: %s: list of calculator types, e.g. "sip, lumpsum, emi". */
-			? sprintf( __( 'CalcWise: add a calculator type, e.g. [calcwise type="sip"]. Types: %s.', 'wpgenius-financial-calculators' ), $types )
+			? sprintf( __( 'CalcWise: add a calculator type, e.g. [calcwise type="sip"]. Types: %s.', 'kalcy-financial-calculators' ), $types )
 			/* translators: 1: the type that was asked for, 2: list of calculator types. */
-			: sprintf( __( 'CalcWise: there is no "%1$s" calculator. Types: %2$s.', 'wpgenius-financial-calculators' ), $type, $types );
+			: sprintf( __( 'CalcWise: there is no "%1$s" calculator. Types: %2$s.', 'kalcy-financial-calculators' ), $type, $types );
 
 		return '<p class="calcwise-notice">' . esc_html( $text ) . '</p>';
 	}
