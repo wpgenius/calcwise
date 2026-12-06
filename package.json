@@ -36,7 +36,7 @@
 		"@wordpress/server-side-render": "^7.2.0",
 		"chart.js": "^4.6.2",
 		"happy-dom": "^21.0.4",
-		"vite": "^8.3.8",
+		"vite": "^8.4.0",
 		"vitest": "^5.1.2"
 	}
 }
